@@ -9,7 +9,11 @@ import SEO from 'components/seo';
 export default function ProjectPage() {
   return (
     <Container>
-      <SEO title="Projects" />
+      <SEO
+        title="Projects"
+        path="/projects"
+        description="Products Amir Shekari built, from an enterprise AI hiring platform to a roommate matcher, an auction marketplace and an AI tool that cleans up your Gmail inbox."
+      />
       <Box py="vGutter">
         <Box>
           <Heading as="h1" size="3xl" marginBottom="6" color="white">

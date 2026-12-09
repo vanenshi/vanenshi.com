@@ -28,7 +28,8 @@ const shared = {
   title: `${baseConfig.name} (aka ${baseConfig.nickname}) - Software Developer`,
   description:
     'UI Engineer passionate about design systems, state machines, accessibility, DX and Rust.',
-  image: `/static/images/banner.png`,
+  // Absolute: og:image and twitter:image must be full URLs or crawlers drop them.
+  image: `${baseConfig.siteUrl}/static/images/banner.png`,
 } as const;
 
 export const siteConfig = {
@@ -65,7 +66,7 @@ export const siteConfig = {
     description: shared.description,
     images: [
       {
-        url: `/static/images/banner.png`,
+        url: shared.image,
         width: 1200,
         height: 630,
         alt: shared.title,

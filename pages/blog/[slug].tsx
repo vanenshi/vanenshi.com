@@ -70,7 +70,7 @@ export default function BlogPage({ blog, ogImageUrl }: { blog: Blog; ogImageUrl:
           <Box position="relative" rounded="lg" overflow="hidden" marginTop="10" marginBottom="6">
             <Image
               src={blog.image}
-              alt={blog.title}
+              alt={blog.imageAlt}
               width={0}
               height={0}
               sizes="100vw"

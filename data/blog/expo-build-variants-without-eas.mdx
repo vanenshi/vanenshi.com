@@ -1,7 +1,8 @@
 ---
 title: Beta and Production Builds in Expo - Fully Local, No EAS Required
-description: Turn one Expo project into two fully separate apps - beta and production - with different bundle ids, icons, names, and backends, using only prebuild and the Expo CLI. No EAS.
+description: Install beta and production builds of one Expo app side by side, each with its own bundle ID, icon, name and backend. Fully local with prebuild, no EAS needed.
 image: /static/images/expo-build-variants-banner.png
+imageAlt: Diagram of one app.config.ts file that produces two separate phone apps, labeled beta and production.
 publishedAt: 2026-07-04
 tags: ["expo", "react-native", "mobile", "builds", "cng"]
 featured: true
@@ -266,3 +267,8 @@ Two apps that can live on the same phone. The beta cannot read a single byte of 
 The complete working example is at [vanenshi/expo-build-variants](https://github.com/vanenshi/expo-build-variants) — clone it, run `npm run prebuild && npm run ios`, then `npm run prebuild:prod && npm run ios` again, and you'll have both variants on one simulator.
 
 If you set this up and something breaks, or you want a third variant like staging (it's just another entry in the config map and another branch in `app.config.ts`), let me know.
+
+## Related posts
+
+- [Building safe and dynamic URLs with TypeScript](/blog/safe-and-dynamic-urls-with-ts): the typed route helper I use in the same apps.
+- [Custom labels for React component files in VS Code](/blog/custom-labels-for-react-component-files): how I keep a large React Native project readable in the editor.

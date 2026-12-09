@@ -64,6 +64,8 @@ const blog = defineCollection({
     updatedAt: z.string().optional(),
     description: z.string(),
     image: z.string(),
+    // Describes the hero image for screen readers and image search.
+    imageAlt: z.string(),
     tags: z.array(z.string()).optional(),
   }),
   transform: async (doc, context) => {

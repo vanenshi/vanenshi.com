@@ -18,15 +18,18 @@ export default function Page() {
 
   return (
     <Container>
-      <SEO title="Blog" />
+      <SEO
+        title="Blog"
+        path="/blog"
+        description="Articles by Amir Shekari on TypeScript, React, Expo, AWS and developer tooling. Practical write-ups of real problems I solved at work, with code you can reuse."
+      />
       <Box py="vGutter">
         <Box>
           <Heading size="3xl" marginBottom="6" as="h1" color="white">
             Blog
           </Heading>
           <Text fontSize="lg" maxW="560px">
-            Here's a list of articles, thoughts and ideas around topics like dotnet, typescript,
-            react and lots more.
+            Write-ups of problems I solved at work, mostly TypeScript, React, Expo and AWS.
           </Text>
         </Box>
 

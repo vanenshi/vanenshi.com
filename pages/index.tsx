@@ -15,6 +15,8 @@ import {
 } from '@chakra-ui/react';
 import Container from 'components/container';
 import LinkItem from 'components/link-item';
+import SEO from 'components/seo';
+import { ProfilePageJsonLd } from 'next-seo';
 import ProjectCard from 'components/project-card';
 import { EmailIcon, FileIcon, LinkedInIcon, TwitterIcon } from 'components/social-icons';
 import TestimonialCard from 'components/testimonial-card';
@@ -55,6 +57,20 @@ function MainHeading(props: HeadingProps) {
 export default function HomePage() {
   return (
     <Container>
+      <SEO path="" />
+      <ProfilePageJsonLd
+        mainEntity={{
+          name: siteConfig.name,
+          alternateName: siteConfig.nickname,
+          url: siteConfig.siteUrl,
+          image: `${siteConfig.siteUrl}/static/images/vanenshi-headshot.jpeg`,
+          sameAs: [
+            siteConfig.profiles.github,
+            siteConfig.profiles.twitter,
+            siteConfig.profiles.linkedin,
+          ],
+        }}
+      />
       <Flex direction="column" paddingY="24">
         <MainHeading>{siteConfig.name}</MainHeading>
         <Text

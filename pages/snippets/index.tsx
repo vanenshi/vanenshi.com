@@ -10,10 +10,14 @@ export default function Page() {
 
   return (
     <Container>
-      <SEO title="Code Snippets" />
+      <SEO
+        title="Code Snippets"
+        path="/snippets"
+        description="Copy-paste TypeScript and React snippets by Amir Shekari. Small fixes for problems I hit at work, like promise timeouts and pull-to-refresh with React Query."
+      />
       <Box py="vGutter">
         <Box>
-          <Heading size="3xl" marginBottom="6">
+          <Heading as="h1" size="3xl" marginBottom="6">
             Snippets
           </Heading>
           <Text fontSize="lg" maxW="560px">
