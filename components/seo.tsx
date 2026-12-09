@@ -9,6 +9,8 @@ type SEOProps = {
   image?: string;
   /** Path of the page, e.g. `/blog/my-post`. Used for canonical + og:url. */
   path?: string;
+  /** Keep the page out of search results (404, placeholder pages). */
+  noindex?: boolean;
   post?: {
     date?: string;
     modifiedDate?: string;
@@ -16,9 +18,15 @@ type SEOProps = {
   };
 };
 
+// Crawlers ignore relative og:image URLs, so every image URL is made absolute here.
+function absolute(url: string) {
+  return url.startsWith('http') ? url : `${siteConfig.siteUrl}${url}`;
+}
+
 export default function SEO(props: SEOProps) {
-  const { title, description, post, image, path } = props;
-  const url = path ? `${siteConfig.siteUrl}${path}` : undefined;
+  const { title, description, post, image, path, noindex } = props;
+  const url = path !== undefined ? `${siteConfig.siteUrl}${path}` : undefined;
+  const imageUrl = image ? absolute(image) : undefined;
   return (
     <>
       <Head>
@@ -26,9 +34,10 @@ export default function SEO(props: SEOProps) {
           title,
           description,
           canonical: url,
+          noindex,
           openGraph: {
             url,
-            images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : undefined,
+            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: title }] : undefined,
             title,
             description,
             type: post ? 'article' : undefined,
@@ -49,7 +58,7 @@ export default function SEO(props: SEOProps) {
           url={url}
           headline={title}
           description={description}
-          image={image ? [image] : []}
+          image={imageUrl ? [imageUrl] : []}
           datePublished={post.date}
           dateModified={post.modifiedDate ?? post.date}
           author={[{ name: siteConfig.name, url: siteConfig.siteUrl }]}

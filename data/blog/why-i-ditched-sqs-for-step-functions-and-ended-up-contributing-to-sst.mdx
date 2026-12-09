@@ -1,8 +1,9 @@
 ---
 title: Why I Ditched SQS for Step Functions (and Ended Up Contributing to SST)
-description: Why I Ditched SQS for Step Functions (and Ended Up Contributing to SST)
+description: Why SQS broke when my app processed 100,000+ Gmail emails under API rate limits, how a scatter-gather Step Function fixed it, and the SST component I built.
 publishedAt: 2026-05-11
 image: /static/images/sst-step-functions-component.webp
+imageAlt: Diagram comparing an overloaded Amazon SQS queue with an AWS Step Functions state machine that maps work to parallel tasks.
 tags: ['sst', 'step-functions', 'aws']
 featured: false
 ---
@@ -72,3 +73,8 @@ After several rounds of refinement, the code was merged. Today, that component, 
 3. **Scratch your own itch:** The best open-source contributions come from solving real-world production problems.
 
 Now, whether you're syncing a massive inbox or orchestrating a complex AI pipeline, you can do it natively within SST. Happy coding!
+
+## Related posts
+
+- [Spec Anchor Development](/blog/spec-anchor-development-replaced-ai-chaos): how our team uses AI coding tools without losing control of the codebase.
+- [Automated 1Password duplicate remover](/blog/1password-duplicate-remover): an earlier cleanup script, for password vaults instead of inboxes.

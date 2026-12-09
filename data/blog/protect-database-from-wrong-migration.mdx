@@ -1,8 +1,9 @@
 ---
 title: Protect Production Database from Wrong Migrations
-description: How I Saved My Production Database with One Simple Console Message
+description: Stop EF Core migrations from hitting the wrong database. Add a prompt to your .NET design-time DbContext factory that shows the target and asks you to confirm.
 publishedAt: 2023-04-25
 image: /static/images/data-center.jpg
+imageAlt: A row of server racks with blue status lights in a dim data center.
 tags: ['dotnet', 'database']
 featured: false
 ---
@@ -12,6 +13,8 @@ As a .NET developer, I had a close call when I applied a migration to my product
 That's when I came up with the idea to add a console message that displays the migration details before applying it. This simple addition gives me the chance to review the migration details and ensure that I am working with the correct database before making any changes.
 
 With this new safeguard in place, I can breathe easy knowing that my production database is safe from accidental alterations. It just goes to show that sometimes the simplest solutions can be the most effective.
+
+## The confirmation prompt
 
 ```csharp
 public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<ApplicationDbContext>
@@ -54,3 +57,8 @@ public class ApplicationDbContextFactory : IDesignTimeDbContextFactory<Applicati
 ```
 
 - More info about the [`ApplicationDbContextFactory`](https://learn.microsoft.com/en-us/ef/core/cli/dbcontext-creation?tabs=dotnet-core-cli)
+
+## Related posts
+
+- [Building safe and dynamic URLs with TypeScript](/blog/safe-and-dynamic-urls-with-ts): another small guard that catches mistakes before they reach production.
+- [Why I ditched SQS for Step Functions](/blog/why-i-ditched-sqs-for-step-functions-and-ended-up-contributing-to-sst): what I learned when a backend job failed under real production load.

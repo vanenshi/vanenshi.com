@@ -25,6 +25,7 @@ async function generate() {
     '!pages/_*/**',
     '!pages/api/**',
     '!pages/404.tsx',
+    '!pages/newsletter/**', // placeholder page, noindex until the newsletter launches
     '!pages/**/[[]*', // dynamic routes ([slug].tsx) — handled from generated content below
   ]);
   const staticRoutes = pageFiles.map((page) => {
@@ -32,8 +33,16 @@ async function generate() {
     return path === '/index' ? '' : path.replace(/\/index$/, '');
   });
 
+  // Home and /blog list the posts, so they change when the newest post changes.
+  // Other static pages get no lastmod: a wrong lastmod is worse than none.
+  const newestPost = allBlogs
+    .map((doc) => doc.updatedAt ?? doc.publishedAt)
+    .sort()
+    .at(-1);
+  const staticLastmod = { '': newestPost, '/blog': newestPost };
+
   const entries = [
-    ...staticRoutes.map((route) => url(route)),
+    ...staticRoutes.map((route) => url(route, staticLastmod[route])),
     ...allBlogs.map((doc) => url(`/blog/${doc.slug}`, doc.updatedAt ?? doc.publishedAt)),
     ...allNewsletters.map((doc) => url(`/newsletter/${doc.slug}`, doc.publishedAt)),
     ...allSnippets.map((doc) => url(`/snippets/${doc.slug}`)),
