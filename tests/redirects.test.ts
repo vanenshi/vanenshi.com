@@ -51,8 +51,8 @@ describe('redirects', () => {
 async function rewrite(path: string) {
   const config = await nextConfig;
   const rewrites = await config.rewrites!();
-  if (!Array.isArray(rewrites)) throw new Error('next.config.ts returns a list of rewrites.');
-  for (const { source, destination } of rewrites) {
+  if (Array.isArray(rewrites)) throw new Error('next.config.ts returns rewrites by phase.');
+  for (const { source, destination } of [...rewrites.beforeFiles!, ...rewrites.afterFiles!]) {
     const params = match(source, path);
     if (!params) continue;
     return prepareDestination({ appendParamsToQuery: false, destination, params, query: {} })
@@ -100,4 +100,22 @@ describe('unknown posts and snippets', () => {
   ])('lets %s through to its page', async (path) => {
     expect(await rewrite(path)).toBe(`/en${path}`);
   });
+
+  // Vercel tests the rules on the served file: `<slug>.rsc`, or `<slug>.segments/…` for a link
+  // that is loaded in advance.
+  it.each(['.rsc', '.prefetch.rsc', '.segments/'])('knows a slug followed by %s', async (end) => {
+    for (const path of [`/blog/${slugs('blog')[0]}`, `/snippets/${slugs('snippet')[0]}`]) {
+      expect(await rewrite(path + end)).toMatch(`/en${path}`);
+    }
+    expect(await rewrite(`/blog/nope${end}`)).toBe('/en/404');
+    expect(await rewrite(`/blog/${slugs('blog')[0]}-and-more${end}`)).toBe('/en/404');
+  });
+});
+
+// After the files, Vercel has renamed `/` to `/index`, and the rule would miss it.
+it('rewrites the home page before the files', async () => {
+  const rewrites = await (await nextConfig).rewrites!();
+  expect(rewrites).toHaveProperty('beforeFiles', [
+    { source: '/', destination: `/${defaultLocale}` },
+  ]);
 });

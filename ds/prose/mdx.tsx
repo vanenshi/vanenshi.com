@@ -129,7 +129,7 @@ function Code(props: ComponentProps<'code'>) {
 function Picture({ src, alt, title, width, height }: ComponentProps<'img'>) {
   return (
     <figure data-figure>
-      <div data-frame className="overflow-hidden rounded-xl">
+      <div data-frame className="overflow-hidden rounded-xl border border-line">
         <NextImage
           src={src as string}
           alt={alt ?? ''}

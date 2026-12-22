@@ -23,6 +23,9 @@ function collection(name: 'allBlogs' | 'allSnippets'): Entry[] {
  * A page that calls `notFound()` under the `[lang]` root layout answers with an empty
  * document that only JavaScript fills. So an unknown post or snippet is turned away here,
  * before it reaches its route. Not in `next dev`: there a new post must work at once.
+ *
+ * Vercel tests these rules on the file it serves. When a link is loaded in advance, that is
+ * `<slug>.rsc` or `<slug>.segments/…`, so a known slug may be followed by one of those.
  */
 function unknownSlugRewrites() {
   if (process.env.NODE_ENV === 'development') return [];
@@ -32,7 +35,7 @@ function unknownSlugRewrites() {
     return locales.map((lang) => {
       const slugs = entries.filter((entry) => entry.lang === lang).map((entry) => entry.slug);
       return {
-        source: `${href(lang, `/${section}`)}/:slug((?!(?:${slugs.join('|')})$)[^/]+)`,
+        source: `${href(lang, `/${section}`)}/:slug((?!(?:${slugs.join('|')})(?:$|\\.(?:prefetch\\.)?rsc$|\\.segments/))[^/]+)`,
         destination: nowhere,
       };
     });
@@ -76,13 +79,18 @@ const config: NextConfig = {
   async rewrites() {
     // What is not a page of the default language: its prefix is here already.
     const prefixed = [...locales, 'og', '_next', '_vercel'].join('|');
-    return [
-      { source: '/', destination: `/${defaultLocale}` },
-      ...unknownSlugRewrites(),
-      // These rewrites run after public files and static routes (sitemap.xml, robots.txt) and
-      // before dynamic routes, so `og/` must be excluded: its route is dynamic.
-      { source: `/:path((?!(?:${prefixed})(?:/|$)).*)`, destination: `/${defaultLocale}/:path` },
-    ];
+    return {
+      // Before the files: here Vercel still has the address `/`. Later it asks for the data of
+      // the page as `/index.rsc` or `/index.segments/…`, which no rule turns into `/en`, and
+      // every link to the home page reloads the whole site.
+      beforeFiles: [{ source: '/', destination: `/${defaultLocale}` }],
+      afterFiles: [
+        ...unknownSlugRewrites(),
+        // These rewrites run after public files and static routes (sitemap.xml, robots.txt) and
+        // before dynamic routes, so `og/` must be excluded: its route is dynamic.
+        { source: `/:path((?!(?:${prefixed})(?:/|$)).*)`, destination: `/${defaultLocale}/:path` },
+      ],
+    };
   },
 };
 

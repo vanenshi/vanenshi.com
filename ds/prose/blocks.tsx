@@ -56,7 +56,13 @@ function Picture({
   wide,
 }: { src: string; alt: string; wide?: boolean } & Size) {
   return (
-    <div className={wide ? 'overflow-hidden sm:rounded-xl' : 'overflow-hidden rounded-xl'}>
+    <div
+      className={
+        wide
+          ? 'overflow-hidden border-line sm:rounded-xl sm:border'
+          : 'overflow-hidden rounded-xl border border-line'
+      }
+    >
       <NextImage
         src={src}
         alt={alt}
