@@ -1,0 +1,191 @@
+---
+title: 'Nested AGENTS.md and Modular Monolith: Why AI Coding Agents Need Both'
+description: 'A 2×2 experiment on AI coding agents: a modular monolith with one nested AGENTS.md per domain started with 60% less context and cost 28% less per task.'
+publishedAt: 2026-12-22
+image: /static/images/nested-agents-md-modular-monolith.png
+imageAlt: A repository tree where the root AGENTS.md is a short index and each module folder holds its own AGENTS.md.
+tags: ['ai', 'architecture', 'modular-monolith']
+featured: false
+---
+
+Coding agents do well in a small codebase and badly in a big one. If yours has grown for years, you've seen it: the agent reads far more than the task needs, and by the time it writes, it has forgotten a rule you gave it at the start.
+
+The reflex most teams have, and the one I had, is to write more instructions: a bigger rules file with more patterns and more don'ts. That reflex was wrong for us. What worked took two steps. First we reorganized the code as a modular monolith with vertical slices. Then we spread what the agent needs to know across the repository, one small guide per domain.
+
+Later I ran an experiment to answer one question: does the improvement come from the instructions, from the architecture, or from both?
+
+> **Key takeaways**
+>
+> - A full context makes the model weaker, and a bigger rules file fills it faster.
+> - Modular code with one nested guide per domain started with 60% less context and cost 28% less per task than one big rules file.
+> - The conventions grade went from 3 to 5 only with both changes. Nested files on layered code changed almost nothing.
+
+## How we got here
+
+Mozayedegar is an auction marketplace we've been building for about four years, and the API alone has more than 2,000 commits. It grew one feature at a time, and each feature landed wherever the framework said: a controller here, a service there, a repository somewhere else.
+
+Say you give an agent a small task in that codebase: add one action to a listing. It searches for "listing" and gets hits in every layer. Half of what it opens belongs to auctions and invoices, because those files sit in the same folders and match the same search. By the time it writes, its context is full of code it doesn't need, and the one convention it does need is in a file it never opened.
+
+My first fix was more instructions. We wrote down how we write code, the patterns and the don'ts, and kept writing. By the end the root rules file was over a thousand lines, with a section per feature explaining its conventions. All of it loaded on every task.
+
+That made the real problem worse. When the context gets filled too much, it starts to reduce the intelligence of the model, and the model forgets the instructions. My later investigation taught me that this is called context rot. We saw exactly that: the rule was in the file, the agent had read it, and many files later it wrote code that broke it. And our fix for forgotten rules was more rules, which filled the context even faster.
+
+The rules were never the real gap anyway. Nothing in the repository said "this is everything about listings, and you can stop here."
+
+So we cut the code along domain lines, moved the apps into one repository, and only then wrote instructions, small ones, placed next to the code they describe. From where I sat, the agents needed far less context, and the forgotten-rule mistakes mostly went away.
+
+I didn't measure any of that at the time. Later I did, with an experiment built to separate the two changes.
+
+## Why layers are hard on an agent
+
+A layered codebase groups files by technical role. Every feature has a piece in every layer, so "the code for Listing" is not a place you can point at. A nested instruction file has nothing to attach to either.
+
+The first time we ran the agent on that code, it took 10 minutes and read more than 100 files.
+
+![Left: a codebase organized by layer, where Listing code appears inside the Pages, Controllers, Services and Entities folders. Right: a codebase organized by domain, where the listing folder holds its own AGENTS.md, ui, api, entity and tests folders, next to the auction and wallet folders.](/static/images/nested-agents-md-layers.svg)
+
+That's the listing task from above. Every wrong file the agent opens stays in its context for the rest of the task.
+
+Organized by domain, it looks different. One domain is one folder, and that folder holds the whole feature from top to bottom: the screens, the API, the entities and the tests. A task about listings starts in `modules/listing/` and almost always ends there.
+
+The domains still need each other. A listing has an auction, an auction moves money in a wallet. So each module has one public entry point, and a boundary check fails the build when code reaches past it into another module's files. We do share a few things, like the router, the schema index and the translations. Each of those is a registry with one line per module.
+
+I wanted clean boundaries so humans, like the agent, can see the whole domain in one directory, and don't have to search through 20 files to see how a simple file gets saved in the database.
+
+## One repository, one guide per domain
+
+Once the code has borders, the instructions can follow them.
+
+![A repository diagram with instruction files at three levels. The root AGENTS.md is an index with the map, the gates and global rules. Below it, modules/AGENTS.md holds the rules between modules. Below that, the listing, auction, wallet and invoice modules each have their own AGENTS.md next to their ui, api, entity and tests folders. A separate box shows the shared registries: router, schema index and translations.](/static/images/nested-agents-md-monorepo.svg)
+
+Everything is in one repository, the web app next to the API. With separate repositories the agent sees half of a feature and guesses the other half.
+
+We have three levels of `AGENTS.md`, and each one is short.
+
+The root file is an index. It holds a map of the scopes, the commands that gate a merge, and the handful of rules that are true everywhere. It doesn't explain a single module.
+
+The file in `modules/` holds the rules between modules: which one may import which, what a module folder must contain, and which shared registries a change is allowed to touch.
+
+Then every module has its own file. We call it a <span style={{ color: 'var(--chakra-colors-cyan-600)' }}>module guide</span>, and each guide has the same parts:
+
+- What the module owns, and what is deliberately not in it.
+- A map: which folder holds what, with its URLs and its API.
+- Change recipes: for the common changes, which file to copy, where to register it, how to test it.
+- Incidents: the mistakes we already made in this module.
+- The gate: the one command that checks this module.
+
+We don't put rules about how to write code in a guide. The model already writes good code. What it can't know is where things live in this module and what we decided here.
+
+Most lines of our thousand-line file were rules the agent already knew, or conventions for modules it wasn't touching. Almost everything in a guide applies to the task at hand.
+
+If I could keep only one part, I'd keep the recipes. With a recipe the agent knows what to do next, so it has less reason to explore before it writes.
+
+## Why the placement matters more than the amount
+
+The idea is to not fill the context with information that it does not need. And most of the information is bound to a specific directory rather than being global. That is the philosophy of nested `AGENTS.md` files.
+
+The agent pays two costs: the weight it starts with, which the instruction files set, and how much it wanders, which the architecture sets. I measured both in the experiment further down.
+
+![A bar chart of measured context for four setups, medians of 12 runs each. At the start of the task: layered with a flat file 85,568 tokens, layered with nested guides 34,431, modular with a flat file 85,602, modular with nested guides 34,362. At its largest during the task: layered with a flat file 178,940 tokens, layered with nested guides 171,226, modular with a flat file 162,774, modular with nested guides 126,968.](/static/images/nested-agents-md-context.svg)
+
+With one flat file, everything loads on every task. The agent starts about 51,000 tokens deeper before it has read a line of code, and it carries that weight on every turn of the conversation, in a layered codebase and in a modular one. Restructuring the code doesn't shrink that file. We had to move the text.
+
+The tokens are the visible cost. The other one is context rot. The fuller the context gets, the worse the model reasons, and the more it forgets from the start of the conversation. The flat file spends 51,000 tokens of that room before the task begins, and most of them are rules for modules the task never touches.
+
+In the layered codebase we had a second problem that no instruction file could touch. The agent wanders across layers because that's where the code is.
+
+Nested files fix the starting weight with almost no tooling. Claude Code loads a nested instruction file when it starts reading files in that folder, not at startup. It was in the documents. So the Listing guide enters the context when the work enters Listing, and the Wallet guide never shows up at all. Claude Code looks for `CLAUDE.md`, so each of ours is a one-line pointer to the `AGENTS.md` beside it.
+
+We now have more written guidance than we ever had in one file, and each task loads only a small part of it.
+
+## Does it actually work? I measured it
+
+To separate the two effects, I ran the experiment as a 2×2: the codebase organized by layer and by domain, each with the same instructions either flat or nested. I ran it on the production codebase in active development. I've left the business details out.
+
+Same model, same tasks. Only two things changed, one at a time:
+
+- **Layered + flat**: the repo as it was before, with the text of every guide in one file at the root. Same words as the guides, so this is the more-instructions strategy at its best.
+- **Layered + guides**: the same layered code, with per-domain guides placed as close to the code as a layered tree allows.
+- **Modular + flat**: the modular monolith as it is today, with every guide pasted into the root file. Same words, one file.
+- **Modular + guides**: the repo as it is. A short root index plus one guide per module, more than thirty in total.
+
+The tasks were four real commits from the project's history, replayed from the commit before: three in the API and one in the web app. Each ran three times per setup, 48 runs in all, with Claude Sonnet in headless Claude Code.
+
+Every result went through the build, the module's tests and the architecture tests. Then it was scored against a checklist of that module's rules, written before any run, and graded from 1 to 5 by a fresh model session that saw the diff and not the setup.
+
+### Context
+
+| Median of 12 runs | Layered + flat | Layered + guides | Modular + flat | Modular + guides |
+| --- | --- | --- | --- | --- |
+| Context at the start | 85,568 | 34,431 | 85,602 | 34,362 |
+| Largest context in the task | 178,940 | 171,226 | 162,774 | 126,968 |
+| Total tokens processed | 3,014,872 | 2,846,105 | 2,522,377 | 2,058,532 |
+| Cost per task | $1.18 | $1.12 | $0.99 | $0.85 |
+
+The starting context depends only on how the instructions are stored. Both flat setups start around 85,000 tokens and both nested setups around 34,000, which is 60% less. The architecture can't change this line, because the file loads before any code is read.
+
+The largest context is the starting weight plus everything the agent reads along the way, so both changes show up in it. Compare each setup with layered + flat:
+
+- Nesting the guides in the layered codebase saved 51,000 tokens at the start and under 8,000 at the peak. The agent read its way back to almost the same size.
+- Moving to modules and keeping the flat file saved 16,000 at the peak.
+- Doing both saved 52,000. The task starts light and stays inside one folder.
+
+Only the last column removes both costs. Against the more-instructions setup, modular with nested guides processes 32% fewer tokens and costs 28% less per task.
+
+The lazy loading works. All 12 nested runs in the modular repo started with no guide in context, and picked up the module's guide when they opened its folder. A run loaded between 2 and 8 guides, because reading a neighbour's folder pulls in the neighbour's guide.
+
+### Quality
+
+| | Layered + flat | Layered + guides | Modular + flat | Modular + guides |
+| --- | --- | --- | --- | --- |
+| Correctness grade, 1 to 5 | 4 | 4 | 4 | 4 |
+| Conventions grade, 1 to 5 | 3 | 3 | 4 | 5 |
+| Checklist score | 0.78 | 0.83 | 0.94 | 1.00 |
+| Runs that passed every gate | 9 of 12 | 10 of 12 | 11 of 12 | 12 of 12 |
+
+Correctness didn't move. The code worked about as well in every setup, and the gap is in conventions.
+
+More instructions in the layered codebase, every module's conventions in one file, scored 3. The rules were all in the context. So was everything the agent read on its way across the layers, about 179,000 tokens at the peak. The main problem was that the agent correctly implemented the feature, but did not think it through. For example, the agent prevented uploads of files larger than 10 MB, but didn't consider that the API itself has a 5 MB limit someplace far away in the code. 3 of the 12 runs failed a gate.
+
+The modular monolith with the flat file recovered half of that gap: the grade went from 3 to 4, and the checklist score from 0.78 to 0.94. With every guide in the context from the first turn, the agent still dropped rules late in the task. I read that as context rot.
+
+Conventions scored 5 only with both changes, modules in the code and one guide per module. All 12 of those runs passed every gate, and the checklist passed in full.
+
+### Nesting alone is not enough
+
+Nesting alone did almost nothing. In the layered codebase, guides cut the starting context by 60% and changed little else: the conventions grade stayed at 3, and the largest context dropped by only 4%. A guide has to attach to a border, and a layered tree has none. You end up with files that each describe half of three layers, loaded whenever the agent stumbles into their folder.
+
+The flat file in the modular monolith got part of the way on quality, but it pays the 51,000 tokens on every task, however small the change.
+
+> **Which change matters, the code or the instructions?**
+>
+> Both. Modules alone moved the conventions grade from 3 to 4. Nested guides alone left it at 3. Together they moved it to 5.
+
+## What it costs
+
+The borders are the expensive part. Writing the instruction files takes days. Moving a layered codebase to modules takes months, and you do it one piece at a time while the product keeps shipping.
+
+The files are documentation, and documentation drifts. Our check catches a folder with no guide and a guide with no pointer. It can't catch a guide that is wrong. A stale recipe is worse than no recipe, because the agent follows it with full confidence.
+
+My current strategy is to only document the stuff that the code cannot explain immediately, and that won't change in the next two days or with the next feature. For example, I don't have feature documents. Instead I have e2e tests that explain the feature naturally. I'll write about this in more detail later.
+
+We also have a lot of them. The codebase I measured has more than thirty guides. Each is short, but every change to how a module works is now also a change to its guide, and that has to be part of the review.
+
+The loading behaviour belongs to the tool. I've verified it in Claude Code and nowhere else. Check how your agent loads nested instruction files before you count on any of this.
+
+And the gain shrinks when a task crosses domains. A change that touches four modules loads four guides. If most of your work looks like that, your borders are in the wrong place, and no instruction file will fix that.
+
+If your whole codebase fits in the agent's head and your instruction file is one page, skip all of this. One file is fine.
+
+## Where I'd start
+
+Start with the borders. In the experiment they carried most of the checklist gain on their own, with the instructions untouched. And if "the code for X" isn't a folder yet, a nested file has nothing to attach to.
+
+Then shrink the root file until it's an index. Every sentence in it costs tokens on every task. If a rule is only true inside one module, it belongs in that module's guide.
+
+Write recipes before rules, and add the check that keeps the guides honest. Ours fails when a folder has no guide or a guide has no pointer. It's a few lines of script.
+
+## Related posts
+
+- [Spec-Driven Development for AI coding teams](/blog/spec-anchor-development-replaced-ai-chaos): the workflow that sits on top of this structure, and why a rules file alone stops scaling.
+- [Protect production database from wrong migrations](/blog/protect-database-from-wrong-migration): another case where making a border explicit beat trusting everyone to remember it.
