@@ -2,8 +2,8 @@
 title: 'Nested AGENTS.md and Modular Monolith: Why AI Coding Agents Need Both'
 description: 'A 2×2 experiment on AI coding agents: a modular monolith with one nested AGENTS.md per domain started with 60% less context and cost 28% less per task.'
 publishedAt: 2026-12-22
-image: /static/images/nested-agents-md-modular-monolith.png
-imageAlt: A repository tree where the root AGENTS.md is a short index and each module folder holds its own AGENTS.md.
+image: /static/images/nested-agents-md-cover.png
+imageAlt: A root AGENTS.md above three module folders. Each folder has its own AGENTS.md, and only the listing folder is lit.
 tags: ['ai', 'architecture', 'modular-monolith']
 featured: false
 ---
@@ -66,7 +66,7 @@ The root file is an index. It holds a map of the scopes, the commands that gate 
 
 The file in `modules/` holds the rules between modules: which one may import which, what a module folder must contain, and which shared registries a change is allowed to touch.
 
-Then every module has its own file. We call it a <span style={{ color: 'var(--chakra-colors-cyan-600)' }}>module guide</span>, and each guide has the same parts:
+Then every module has its own file. We call it a <Mark>module guide</Mark>, and each guide has the same parts:
 
 - What the module owns, and what is deliberately not in it.
 - A map: which folder holds what, with its URLs and its API.

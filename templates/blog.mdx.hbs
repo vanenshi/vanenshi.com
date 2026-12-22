@@ -1,15 +1,21 @@
 ---
-title: {{title}}
-description: {{description}}
+title: {{{json title}}}
+description: {{{json description}}}
 publishedAt: {{publishedAt}}
-image: ''
-imageAlt: ''
-tags: [
-  {{#each tags}}
-  '{{this}}'{{#unless @last}},{{/unless}}
-  {{/each}}
-]
+image: /static/images/banner.png
+imageAlt: Replace this with what the picture shows
+tags: {{{json tags}}}
+draft: true
 ---
 
-Some content here
+{/* Every block a post can use: data/blog/writing-reference.mdx. Remove `draft: true` to publish. */}
 
+<Lead>
+
+One larger paragraph that says what the reader gets.
+
+</Lead>
+
+## The first section
+
+Some content here.

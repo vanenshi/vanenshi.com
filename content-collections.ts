@@ -1,55 +1,110 @@
-import { defineCollection, defineConfig } from '@content-collections/core';
+import { readdirSync } from 'node:fs';
+import { defineCollection, defineConfig, type Context, type Meta } from '@content-collections/core';
 import { compileMDX } from '@content-collections/mdx';
-import { z } from 'zod';
+import { transformerNotationDiff, transformerNotationHighlight } from '@shikijs/transformers';
 import readingTime from 'reading-time';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypeCodeTitles from 'rehype-code-titles';
-import rehypePrism from 'rehype-prism-plus';
+import rehypePrettyCode from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
+import { createCssVariablesTheme } from 'shiki';
 import type { Pluggable } from 'unified';
-import { toKebabCase } from './lib/string-utils';
+import { z } from 'zod';
+import { headingText, rehypeCollectHeadings, type Heading } from './lib/headings';
+import { defaultLocale, locales } from './lib/i18n';
+import { remarkNoRawHtml } from './lib/mdx-guard';
+import { remarkImages } from './lib/mdx-images';
 import { siteConfig } from './site.config';
 
-const remarkPlugins: Pluggable[] = [remarkGfm];
+const remarkPlugins: Pluggable[] = [remarkGfm, remarkNoRawHtml, remarkImages];
+/** After rehype-slug: what runs between it and these sees the ids of the headings. */
 const rehypePlugins: Pluggable[] = [
-  rehypeSlug,
-  rehypeCodeTitles,
-  rehypePrism,
+  [
+    rehypePrettyCode,
+    {
+      // Token colours are CSS variables (`--shiki-*`), set in ds/tokens.css.
+      theme: createCssVariablesTheme(),
+      keepBackground: false,
+      // A block without a language gets the same frame as the others.
+      defaultLang: { block: 'plaintext' },
+      transformers: [transformerNotationDiff(), transformerNotationHighlight()],
+    },
+  ],
   [
     rehypeAutolinkHeadings,
     {
-      behavior: 'append',
-      test: ['h2', 'h3', 'h4', 'h5', 'h6'],
-      properties: {
-        className: ['anchor'],
-      },
+      // The `#` follows the heading, outside it: a heading is read without the link's name,
+      // and the link is named after the heading (ds/prose/mdx.tsx).
+      behavior: 'after',
+      test: ['h2', 'h3'],
+      properties: (heading: Parameters<typeof headingText>[0]) => ({
+        dataHeadingAnchor: true,
+        dataHeadingText: headingText(heading),
+      }),
+      group: (heading: { tagName: string }) => ({
+        type: 'element',
+        tagName: 'div',
+        properties: { dataHeading: heading.tagName.slice(1) },
+        children: [],
+      }),
     },
   ],
 ];
 
 // reading-time returns an interface, which fails CC's Serializable check
-// (no index signature) — re-wrap as an object literal.
+// (no index signature), so it is wrapped again as an object literal.
 function readStats(content: string) {
   const { text, time, words, minutes } = readingTime(content, { wordsPerMinute: 300 });
   return { text, time, words, minutes };
 }
 
-// Mirrors contentlayer's `doc._raw.sourceFileName` — the file's basename without extension.
-function slugFromMeta(meta: { fileName: string }) {
-  return meta.fileName.replace(/\.(mdx|md)$/, '');
+/** `<slug>.mdx` is in the default language; `<slug>.<lang>.mdx` is its translation. */
+function fileInfo(meta: Meta) {
+  const name = meta.fileName.replace(/\.mdx?$/, '');
+  const lang = locales.find((other) => name.endsWith(`.${other}`));
+  return lang
+    ? { slug: name.slice(0, -(lang.length + 1)), lang }
+    : { slug: name, lang: defaultLocale };
 }
 
-// Mirrors contentlayer's `doc._raw.flattenedPath.split('/')`.
-function paramsFromMeta(meta: { path: string }) {
-  return meta.path.split('/');
+async function compile<T extends { content: string; _meta: Meta }>(context: Context, doc: T) {
+  // The headings must come from the same run as the code. `compileMDX` caches by the source
+  // alone and would skip that run, so its cache is passed by and this one holds both.
+  const built = await context.cache(
+    [doc.content, doc._meta],
+    async () => {
+      const headings: Heading[] = [];
+      const mdx = await compileMDX({ ...context, cache: async (input, run) => run(input) }, doc, {
+        remarkPlugins,
+        rehypePlugins: [rehypeSlug, rehypeCollectHeadings(headings), ...rehypePlugins],
+      });
+      return { mdx, headings };
+    },
+    { key: '__mdx-headings' },
+  );
+  return { ...doc, ...fileInfo(doc._meta), ...built, readingTime: readStats(doc.content) };
 }
 
-function tweetUrlFor(type: string, title: string, slug: string) {
-  return `https://twitter.com/intent/tweet?${new URLSearchParams({
-    url: `${siteConfig.siteUrl}/${type.toLowerCase()}/${slug}`,
-    text: `I just read "${title}" by @vanenshi\n\n`,
-  })}`;
+/** The meta description of a post or snippet, in any language. */
+const description = z.string().min(140).max(160);
+
+/**
+ * content-collections skips a file that fails its schema and still exits with 0, so the
+ * page's URL would answer 404. This fails the build instead.
+ */
+function requireEveryFile(directory: string) {
+  // Generic, so that the hook does not widen the collection's document type.
+  return <T>(documents: T[]) => {
+    const files = readdirSync(directory, { recursive: true, encoding: 'utf8' }).filter((file) =>
+      file.endsWith('.mdx'),
+    );
+    const skipped = files.length - documents.length;
+    if (skipped) {
+      throw new Error(
+        `${directory}: ${skipped} file(s) failed the schema, see the messages above.`,
+      );
+    }
+  };
 }
 
 const blog = defineCollection({
@@ -59,86 +114,22 @@ const blog = defineCollection({
   schema: z.object({
     content: z.string(),
     featured: z.boolean().optional(),
+    // A draft shows in development only (lib/posts.ts).
+    draft: z.boolean().optional(),
     title: z.string(),
     publishedAt: z.string(),
     updatedAt: z.string().optional(),
-    description: z.string(),
+    description,
     image: z.string(),
     // Describes the hero image for screen readers and image search.
     imageAlt: z.string(),
     tags: z.array(z.string()).optional(),
   }),
-  transform: async (doc, context) => {
-    const slug = slugFromMeta(doc._meta);
-    const mdx = await compileMDX(context, doc, { remarkPlugins, rehypePlugins });
-    return {
-      ...doc,
-      mdx,
-      slug,
-      readingTime: readStats(doc.content),
-      editUrl: `${siteConfig.repo.editUrl}blog/${doc._meta.filePath}`,
-      tweetUrl: tweetUrlFor('blog', doc.title, slug),
-      params: paramsFromMeta(doc._meta),
-      ogImageUrl: `${siteConfig.siteUrl}/static/images/og/${toKebabCase(doc.title)}.png`,
-    };
-  },
-});
-
-const talk = defineCollection({
-  name: 'Talk',
-  directory: 'data/talk',
-  include: '*.mdx',
-  schema: z.object({
-    content: z.string(),
-    featured: z.boolean().optional(),
-    format: z.string().optional(),
-    title: z.string(),
-    description: z.string(),
-    publishedAt: z.string(),
-    image: z.string(),
-    url: z.string(),
-    host: z.string().optional(),
-    tags: z.array(z.string()),
+  transform: async (doc, context) => ({
+    ...(await compile(context, doc)),
+    editUrl: `${siteConfig.repoEditUrl}blog/${doc._meta.filePath}`,
   }),
-  transform: async (doc, context) => {
-    const slug = slugFromMeta(doc._meta);
-    const mdx = await compileMDX(context, doc, { remarkPlugins, rehypePlugins });
-    return {
-      ...doc,
-      mdx,
-      slug,
-      readingTime: readStats(doc.content),
-      editUrl: `${siteConfig.repo.editUrl}talk/${doc._meta.filePath}`,
-      tweetUrl: tweetUrlFor('talk', doc.title, slug),
-      params: paramsFromMeta(doc._meta),
-    };
-  },
-});
-
-const newsletter = defineCollection({
-  name: 'Newsletter',
-  directory: 'data/newsletter',
-  include: '*.mdx',
-  schema: z.object({
-    content: z.string(),
-    title: z.string(),
-    publishedAt: z.string(),
-    description: z.string(),
-    image: z.string(),
-  }),
-  transform: async (doc, context) => {
-    const slug = slugFromMeta(doc._meta);
-    const mdx = await compileMDX(context, doc, { remarkPlugins, rehypePlugins });
-    return {
-      ...doc,
-      mdx,
-      slug,
-      readingTime: readStats(doc.content),
-      editUrl: `${siteConfig.repo.editUrl}newsletter/${doc._meta.filePath}`,
-      tweetUrl: tweetUrlFor('newsletter', doc.title, slug),
-      params: paramsFromMeta(doc._meta),
-    };
-  },
+  onSuccess: requireEveryFile('data/blog'),
 });
 
 const snippet = defineCollection({
@@ -148,85 +139,16 @@ const snippet = defineCollection({
   schema: z.object({
     content: z.string(),
     title: z.string(),
-    description: z.string(),
-    logo: z.string(),
+    description,
     categories: z.array(z.string()).optional(),
   }),
-  transform: async (doc, context) => {
-    const slug = slugFromMeta(doc._meta);
-    const mdx = await compileMDX(context, doc, { remarkPlugins, rehypePlugins });
-    return {
-      ...doc,
-      mdx,
-      slug,
-      readingTime: readStats(doc.content),
-      editUrl: `${siteConfig.repo.editUrl}snippet/${doc._meta.filePath}`,
-      tweetUrl: tweetUrlFor('snippet', doc.title, slug),
-      params: paramsFromMeta(doc._meta),
-    };
-  },
-});
-
-const project = defineCollection({
-  name: 'Project',
-  directory: 'data/project',
-  include: '*.mdx',
-  schema: z.object({
-    content: z.string(),
-    featured: z.boolean().optional(),
-    title: z.string(),
-    description: z.string().optional(),
-    github: z.string().optional(),
-    website: z.string().optional(),
-    ios: z.string().optional(),
-    android: z.string().optional(),
-    metadata: z.array(z.object({ title: z.string(), content: z.string() })).optional(),
-    image: z.string().optional(),
-    objectPosition: z.string().optional(),
-    rtl: z.boolean().optional(),
+  transform: async (doc, context) => ({
+    ...(await compile(context, doc)),
+    editUrl: `${siteConfig.repoEditUrl}snippet/${doc._meta.filePath}`,
   }),
-  transform: async (doc, context) => {
-    const slug = slugFromMeta(doc._meta);
-    const mdx = await compileMDX(context, doc, { remarkPlugins, rehypePlugins });
-    return {
-      ...doc,
-      mdx,
-      slug,
-      readingTime: readStats(doc.content),
-      editUrl: `${siteConfig.repo.editUrl}project/${doc._meta.filePath}`,
-      tweetUrl: tweetUrlFor('project', doc.title, slug),
-      params: paramsFromMeta(doc._meta),
-    };
-  },
-});
-
-const testimonial = defineCollection({
-  name: 'Testimonial',
-  directory: 'data/testimonial',
-  include: '*.md',
-  schema: z.object({
-    content: z.string(),
-    featured: z.boolean().optional(),
-    image: z.string(),
-    name: z.string(),
-    title: z.string(),
-    source: z.enum(['twitter', 'linkedin']),
-  }),
-  transform: async (doc, context) => {
-    const slug = slugFromMeta(doc._meta);
-    const mdx = await compileMDX(context, doc, { remarkPlugins, rehypePlugins });
-    return {
-      ...doc,
-      mdx,
-      slug,
-      readingTime: readStats(doc.content),
-      editUrl: `${siteConfig.repo.editUrl}testimonial/${doc._meta.filePath}`,
-      tweetUrl: tweetUrlFor('testimonial', doc.title, slug),
-      params: paramsFromMeta(doc._meta),
-    };
-  },
+  onSuccess: requireEveryFile('data/snippet'),
 });
 
 export default defineConfig({
-  content: [blog, talk, newsletter, snippet, project, testimonial],
+  content: [blog, snippet],
 });

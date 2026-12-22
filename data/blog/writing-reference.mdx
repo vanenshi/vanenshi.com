@@ -1,0 +1,176 @@
+---
+title: 'Writing reference: every block a post can use'
+description: The author's reference for this blog. It uses every Markdown element and every component once, so you can copy the source and check the look before you publish.
+publishedAt: 2020-01-01
+image: /static/images/expo-build-variants-banner.png
+imageAlt: Diagram of one app.config.ts file that produces two separate phone apps, labeled beta and production.
+tags: ['reference']
+draft: true
+---
+
+{/*
+  Rules for authors
+  - This file is a draft: it shows in `pnpm dev` only, never in the build, the sitemap or the feed.
+    Add `draft: true` to any post that is not ready.
+  - Write Markdown and the components below. Raw HTML, className, style, import, export and
+    {…} expressions fail the build.
+  - Props are quoted strings. Numbers use braces ({2}) and a flag is just its name (wide, open).
+  - Body headings start at ##. The table of contents lists the ## headings.
+  - Pictures and videos are files under public/static. Their size is read at build time.
+  - Every picture needs an alt text that says what it shows.
+  - Put a blank line after the opening tag and before the closing tag of a component, so that
+    Markdown works inside it.
+  - A translation: the same frontmatter keys in data/blog/<slug>.<lang>.mdx.
+*/}
+
+<Lead>
+
+This is the lead: one larger paragraph at the start. Use `<Lead>` at most once.
+
+</Lead>
+
+A paragraph can hold a [link to another post](/blog/safe-and-dynamic-urls-with-ts), an
+[external link](https://docs.expo.dev/), `inline code`, **strong text**, *emphasis*,
+~~deleted text~~ and <Mark>marked text</Mark>. Press <Kbd>Ctrl</Kbd> <Kbd>C</Kbd> to stop.
+A footnote gives the source without breaking the sentence.[^source]
+
+## Lists
+
+An ordered list, with a nested list:
+
+1. Run the command.
+2. Read the output.
+    - A nested bullet.
+    - Another one.
+3. Fix the cause.
+
+An unordered list:
+
+- One idea per item.
+- Short items read best.
+
+A task list:
+
+- [x] The description has 140 to 160 characters.
+- [x] The picture has an alt text.
+- [ ] An older post links back to this one.
+
+## Quotes and tables
+
+> A normal quote, for words of somebody else.
+
+<PullQuote>
+
+A pull quote repeats the one sentence to remember.
+
+</PullQuote>
+
+| What they share | One bundle ID | Two bundle IDs |
+| :-------------- | :------------ | :------------- |
+| Keychain        | Shared        | Separate       |
+| Local storage   | Shared        | Separate       |
+| Push tokens     | Shared        | Separate       |
+
+---
+
+The line above is a horizontal rule (`---`).
+
+## Code
+
+A block with a file name (`title`), line numbers (`showLineNumbers`) and highlighted lines
+(`{3,4}`):
+
+```ts title="app.config.ts" showLineNumbers {3,4}
+import { ExpoConfig } from 'expo/config';
+
+const APP_VARIANT = process.env.APP_VARIANT ?? 'beta';
+const IS_BETA = APP_VARIANT === 'beta';
+
+export default { name: IS_BETA ? 'MyApp Beta' : 'MyApp' } satisfies Partial<ExpoConfig>;
+```
+
+A diff: end a line with `// [!code --]` or `// [!code ++]`.
+
+```ts title="app.config.ts"
+const config = {
+  name: IS_BETA ? 'MyApp Beta' : 'MyApp', // [!code --]
+  name: 'MyApp', // [!code ++]
+};
+```
+
+A block without a title shows its language:
+
+```bash
+npx expo prebuild --clean
+```
+
+A gist from GitHub. When GitHub does not answer, the page shows a link instead:
+
+<GistEmbed url="https://gist.github.com/vanenshi/8086278ef7b612fe387128c5b46f538a" />
+
+## Callouts and blocks
+
+<Note title="Note">
+
+Extra context that the reader can skip.
+
+</Note>
+
+<Tip title="Tip">
+
+A better way, or a shortcut. It can hold `code` and a [link](/blog).
+
+</Tip>
+
+<Warning title="Warning">
+
+Something that breaks or loses data if the reader ignores it.
+
+</Warning>
+
+<Details summary="A collapsible block">
+
+The text stays hidden until the reader opens it.
+
+```json title="package.json"
+{ "scripts": { "prebuild": "cross-env APP_VARIANT=beta expo prebuild --clean" } }
+```
+
+</Details>
+
+<Repo name="vanenshi/expo-build-variants" text="A repository card. The text is optional." />
+
+## Pictures and video
+
+A Markdown picture. The text in quotes becomes its caption:
+
+![Phone home screen with a blue MyApp icon next to an orange MyApp Beta icon](/static/images/expo-build-variants.png "Both apps on one phone.")
+
+`<Figure>` does the same, and `wide` runs edge to edge on a phone:
+
+<Figure
+  src="/static/images/custom-labels-applied-index.png"
+  alt="VS Code tabs that show folder names in place of index.ts"
+  caption="A wide figure."
+  wide
+/>
+
+Two pictures side by side:
+
+<ImagePair
+  first="/static/images/custom-labels-messy-index.png"
+  firstAlt="VS Code search results where every file is named index.ts"
+  second="/static/images/custom-labels-applied-index.png"
+  secondAlt="The same files, now named after their folders"
+  caption="Before and after."
+/>
+
+A video with a poster. Keep the file small, or link to a video site:
+
+<Video
+  src="/static/videos/writing-reference.mp4"
+  poster="/static/images/expo-build-variants-banner.png"
+  caption="A video with its caption."
+/>
+
+[^source]: The footnote text, with a [link](https://docs.expo.dev/) if you need one.

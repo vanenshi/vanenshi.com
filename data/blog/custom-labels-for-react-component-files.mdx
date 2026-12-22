@@ -1,5 +1,5 @@
 ---
-title: Boosting VS Code Productivity - Custom Labels for React Component Files
+title: Custom Labels for React Component Files in VS Code
 description: Too many tabs named index.ts? Set up VS Code custom labels so each React component file shows its folder name in tabs and search. The settings are included.
 publishedAt: 2024-07-04
 image: /static/images/custom-labels.png
@@ -16,7 +16,7 @@ Ever felt like you're drowning in a sea of `index.ts` files? Trust me, I've been
 
 Picture this: You're deep in the zone, juggling multiple components, when suddenly you need to find that one specific `index.ts` file. You open the search bar, and bam! A flood of indistinguishable results. Frustrating, right? That's exactly where I was until I discovered the magic of custom labels.
 
-![Image](/static/images/custom-labels-messy-index.png)
+![VS Code search for index.ts that lists many files named index.ts and index.tsx, told apart only by their folder paths](/static/images/custom-labels-messy-index.png "Before: every result is named index.ts or index.tsx.")
 
 
 ## Enter Custom Labels
@@ -29,7 +29,7 @@ So, what's the deal with these custom labels? In a nutshell, they're VS Code's w
 
 First, you'll need to enable custom labels in your VS Code settings. Just add this line to your settings.json:
 
-```json
+```json title="settings.json"
 "workbench.editor.customLabels.enabled": true
 ```
 
@@ -37,7 +37,7 @@ First, you'll need to enable custom labels in your VS Code settings. Just add th
 
 Now, here's where the real magic happens. Add this bit to tell VS Code to replace those generic `index.ts` names with their parent directory names:
 
-```json
+```json title="settings.json"
 "workbench.editor.customLabels.patterns": {
   "**/index.{ts,js,tsx,jsx}": "${dirname}"
 }
@@ -47,13 +47,13 @@ Now, here's where the real magic happens. Add this bit to tell VS Code to replac
 
 If you're like me and have a specific folder where all your components live, you can target just that directory:
 
-```json
+```json title="settings.json"
 "workbench.editor.customLabels.patterns": {
   "components/*/index.{ts,js,tsx,jsx}": "${dirname}"
 }
 ```
 
-![Image](/static/images/custom-labels-applied-index.png)
+![The same search with custom labels on, where each result shows its folder name, such as Form, Select and Icons](/static/images/custom-labels-applied-index.png "After: every result shows its folder name.")
 
 
 ## The Benefits of Custom Labels
@@ -70,4 +70,3 @@ So, fellow coders, if you're tired of playing "Where's Waldo?" with your `index.
 
 - [Building safe and dynamic URLs with TypeScript](/blog/safe-and-dynamic-urls-with-ts): a typed helper for the same kind of large React codebase.
 - [Beta and production builds in Expo without EAS](/blog/expo-build-variants-without-eas): how I run two variants of one React Native app.
-`
