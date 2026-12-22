@@ -1,26 +1,34 @@
-const uniq = (arr) => Array.from(new Set(arr));
-
-const tags = uniq([
-  'thoughts',
-  'chakra',
-  'design-system',
-  'roadmap',
-  'finance',
-  'hiring',
-  'stock',
-  'testing',
+// The tags the posts use today. A new tag goes here too.
+const tags = [
+  '1password',
+  'ai',
+  'automation',
+  'aws',
+  'builds',
+  'cli',
+  'cng',
+  'database',
+  'dotnet',
+  'expo',
+  'mobile',
+  'nodejs',
+  'productivity',
   'react',
-  'career',
-  'interview',
-  'panda',
-  'github-actions',
-  'ci',
-]);
+  'react-native',
+  'spec-driven-development',
+  'sst',
+  'step-functions',
+  'typescript',
+  'vscode',
+];
 
 /**
  * @param {import("plop").NodePlopAPI} plop
  */
 function run(plop) {
+  // A JSON value is also a YAML value, so a title with `:` or a quote stays one string.
+  plop.setHelper('json', (value) => JSON.stringify(value));
+
   plop.setGenerator('blog:create', {
     description: 'Create a new blog',
     prompts: [
@@ -38,8 +46,11 @@ function run(plop) {
       {
         type: 'input',
         name: 'description',
-        message: 'What is the description of the blog?',
-        default: 'Some description about the blog',
+        message: 'What is the description of the blog? (140 to 160 characters)',
+        // The build rejects any other length (content-collections.ts).
+        validate: (value) =>
+          (value.length >= 140 && value.length <= 160) ||
+          `It has ${value.length} characters; it needs 140 to 160.`,
       },
     ],
     actions: (data) => {

@@ -1,2 +1,2 @@
-- [ ] Check shiki, possible replace with prism
-- [ ] Upgrade to new nextjs
+- [x] Check shiki, possible replace with prism (Shiki replaced Prism)
+- [x] Upgrade to new nextjs (Next.js 16, App Router)

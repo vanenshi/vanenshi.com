@@ -1,7 +1,6 @@
 ---
-title: Fulfill with Time Limit
-description: Function to race a promise against a timeout, rejecting if the timeout is exceeded.
-logo: /static/logos/typescript.png
+title: Add a timeout to a promise in TypeScript
+description: A TypeScript helper that races a promise against a timeout and rejects when the time limit passes, so a slow request can’t keep your async code waiting.
 categories: ['typescript', 'async', 'promise']
 ---
 
@@ -25,6 +24,7 @@ export async function fulfillWithTimeLimit(
       clearTimeout(timeoutPid);
     }
   });
+}
 ```
 
 ## Example
@@ -52,5 +52,4 @@ export async function fulfillWithTimeLimit(
   } catch (error) {
     console.error(error.message);
   }
-}
 ```

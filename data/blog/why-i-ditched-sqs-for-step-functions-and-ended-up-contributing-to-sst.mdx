@@ -2,6 +2,7 @@
 title: Why I Ditched SQS for Step Functions (and Ended Up Contributing to SST)
 description: Why SQS broke when my app processed 100,000+ Gmail emails under API rate limits, how a scatter-gather Step Function fixed it, and the SST component I built.
 publishedAt: 2026-05-11
+updatedAt: 2026-12-22
 image: /static/images/sst-step-functions-component.webp
 imageAlt: Diagram comparing an overloaded Amazon SQS queue with an AWS Step Functions state machine that maps work to parallel tasks.
 tags: ['sst', 'step-functions', 'aws']
@@ -10,7 +11,7 @@ featured: false
 
 Every developer knows the "happy path"—that glorious moment when your code works perfectly on a small sample size. But when the "happy path" meets the reality of 100,000+ emails and strict API rate limits, things tend to break.
 
-This is the story of how a bottleneck in my AI startup, Glim, led me to build and contribute the Step Functions component to the SST (Serverless Stack) ecosystem.
+This is the story of how a bottleneck in my AI startup, Glim, led me to build a Step Functions component for SST (Serverless Stack) and open a pull request with it.
 
 ## The Problem: The Gmail "Wall"
 
@@ -64,7 +65,7 @@ Once I had a working version, I didn't want to keep it in a silo. I forked the S
 
 Seeing it work in production, I opened a [Pull Request](https://github.com/anomalyco/sst/pull/5691).
 
-After several rounds of refinement, the code was merged. Today, that component, born out of a desperate need to sync 100,000 emails without hitting a Google rate limit, is available for everyone in the SST ecosystem to use.
+My pull request was closed, not merged. Instead, the maintainer shipped a `StepFunctions` component in SST v3.14.14 and wrote on the pull request that it "provided me a good place to start". My version came out of a desperate need to sync 100,000 emails without hitting a Google rate limit. The one in SST is the maintainer's work, and everyone who uses SST can use it.
 
 ## Lessons Learned
 

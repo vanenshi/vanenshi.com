@@ -8,20 +8,29 @@ tags: ["expo", "react-native", "mobile", "builds", "cng"]
 featured: true
 ---
 
+<Lead>
+
 Ever installed a beta build on your phone, and it silently replaced your production app? Then you opened it, and it was logged into your production account, talking to your production API? Me too. That's the day I decided my beta and production builds needed to be two completely separate apps.
+
+</Lead>
 
 The usual answer is "just use EAS build profiles." And EAS is fine, but you don't need it for this. Everything EAS does with build variants is powered by something that already lives in your project: [Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/). The `android` and `ios` folders in an Expo project are generated output, the same way a `build` folder is. Your app config is the source of truth, and [`npx expo prebuild`](https://docs.expo.dev/more/expo-cli/#prebuild) regenerates the native projects from it. That means we can generate a *different* native project per environment, on our own machine, with nothing but the Expo CLI.
 
 Let's build that setup step by step. I'm using Expo SDK 57 here, but nothing in this post is SDK-specific — the same approach works at least back to SDK 50. The app is called MyApp; swap in your own name. Everything below is a real, working project you can clone and run: [vanenshi/expo-build-variants](https://github.com/vanenshi/expo-build-variants).
 
-![One phone home screen with both apps installed side by side: blue "MyApp" icon next to orange "MyApp Beta" icon](/static/images/expo-build-variants.png)
+![One phone home screen with both apps installed side by side: blue "MyApp" icon next to orange "MyApp Beta" icon](/static/images/expo-build-variants.png "Both apps on one phone. Blue is production, orange is beta.")
 
 ## Step 1: delete your native folders (mentally, at least)
 
-If you have `android/` and `ios/` checked into git and you've been editing them by hand, this approach won't work, because prebuild will overwrite your edits. So the first decision is: the app config owns the native projects.
+<Warning title="Prebuild overwrites manual edits">
 
-```gitignore
-# .gitignore
+If you have `android/` and `ios/` checked into git and you've been editing them by hand, this approach won't work, because prebuild will overwrite your edits.
+
+</Warning>
+
+So the first decision is: the app config owns the native projects.
+
+```gitignore title=".gitignore"
 /android
 /ios
 ```
@@ -34,8 +43,7 @@ Why does this matter for environments? Because once the native projects are gene
 
 Rename `app.json` to `app.config.ts` (Expo picks up [dynamic config](https://docs.expo.dev/workflow/configuration/#dynamic-configuration) automatically) and drive it with a single variable:
 
-```ts
-// app.config.ts
+```ts title="app.config.ts"
 import { ExpoConfig } from "expo/config";
 
 // default to beta: the safe variant is the one you get by accident
@@ -89,8 +97,7 @@ The thing we actually want to change is tiny: `CFBundleDisplayName` in `Info.pli
 npx expo install @vanenshi/expo-plugins
 ```
 
-```ts
-// app.config.ts
+```ts title="app.config.ts"
 const config: ExpoConfig = {
   name: "MyApp", // stays stable, native project never gets renamed
   // ...
@@ -137,8 +144,7 @@ Install [`expo-application`](https://docs.expo.dev/versions/v57.0.0/sdk/applicat
 npx expo install expo-application
 ```
 
-```ts
-// src/config/index.ts
+```ts title="src/config/index.ts"
 import * as Application from "expo-application";
 
 type AppConfig = {
@@ -195,7 +201,7 @@ Since the app now knows its environment at runtime, gating beta-only features be
 
 No feature flag service, no env check — the OS-assigned identity drives it. And unlike an env-var check, it can't be true in the wrong binary.
 
-![Side by side: production variant showing application id com.example.myapp and jsonplaceholder API with a single Home tab, next to the beta variant showing com.example.myapp.beta, the dummyjson API, an extra Debug tab and an "Open debug tools" button](/static/images/expo-build-variants-side-by-side.png)
+![Side by side: production variant showing application id com.example.myapp and jsonplaceholder API with a single Home tab, next to the beta variant showing com.example.myapp.beta, the dummyjson API, an extra Debug tab and an "Open debug tools" button](/static/images/expo-build-variants-side-by-side.png "Production and beta show different IDs, APIs and tabs.")
 
 ## Step 6: build it, locally
 
@@ -229,7 +235,7 @@ On iOS, open `ios/MyApp.xcworkspace` and archive from Xcode, or script it with `
 
 Wrap the whole thing in package scripts and you're done:
 
-```json
+```json title="package.json"
 {
   "scripts": {
     "start": "expo start --dev-client",

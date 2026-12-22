@@ -1,0 +1,9 @@
+/**
+ * The cut-out portrait, and a 48px copy of it that is part of the HTML and fills the space
+ * while the picture loads. The copy keeps the clear background, which `placeholder="blur"`
+ * of next/image cannot. After a new portrait, tests/portrait.test.ts prints the new copy.
+ */
+export const portrait = {
+  src: '/static/images/amir-shekari-portrait.webp',
+  placeholder: 'data:image/webp;base64,UklGRjIDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSF4BAAARf6AgbQMWzsBfRATSL/WXfSGg2ratugn8wENf9txaBssgmSSDTFUb2bhUMlhuPdeHP+DB/YL3TuDce84Y/YGI/itw20bJjvkGn4j8n2gNDTovty1NdRgc6reub/cHDQZ9T4Xi73FXlO5v5kIQvwcmSV3KBQBx30LS+hBUgb8Rsjv2GdYojUbpGUDMkSRcLgvcItInDc/FyG2PCLFBUnceIA7jpJ5PA7mgN+Jhmk1H1icl81mk/x6a3owM4yhsL4aBvdrwLMchstVKHJoReuLRq5LuZHS3atXfmsnxuFr3btggJ/Dm4klzlPLnRWRi8b5mEnn7Kg8AtSG189ZvP+dDBBTXTVU99uxJGUS6WVWnXMBCGaHvI8RIxle6rYzaCHXnnpqkTK+6D3BmqZyEh3bkEtzbso8EJApX4NF66QFrWFsga5G0VCFN6VMKIZJ1pP8xpdLkoMQRQTOKSLgsIlZQOCCuAQAAMAoAnQEqMAAwAD6dQptJJaOioSq6rACwE4ljALl1pZSN9BapbkEtmFilti6Gua8k+jQ1uawxpF+zGLfiWWrfc9FHDb78/rlZk/nJ4M25rnKeQl0X3lTRA1ZYAP7/OiaPnP3B3+WGba/F/XL3L6OZIMC0U+cJI5XFi39hsl2DN6DCUifHcm0PzWBFlEztY9VvtTjhrR8zd9ZhZ/vcN+Uru7FEp2DwJiVD7jsFJZIoj9hg8M7czGQ4pIohVqNVH/J7AJCJxpQsE4StaP5tBxzJHVe5mpsh/V6pDD+uTbYk9ihi+LPIJT2qMd34mW338kyDkmVIuYYVBG8xQ5Ih4A89o384gPxjShFHRhL+HkYXKkxFpe7Na2P/R3QuZmq/WTNXZc2hk/x6k0klto+hPWl9MwfsZEVpKZiBfNSPEpYKR9LXaQCsn5iwRsnBKTMmeqvPkqyzBaOQq+MOPd8WDpYKnbjv4XYqB0LDKHepGXunpmtV0wZeOb7BB/f0FaELhNl1owKHVjw5kqv7u3HPEpQ8AWgG6aqxBgJYesdkhaBuGxrPV2WMVocyEb8+HAAAAA==',
+} as const;

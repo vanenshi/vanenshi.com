@@ -1,0 +1,1091 @@
+/*
+ * The only stylesheet of the site, and the only place with colour, type, spacing and
+ * radius values. Tailwind's own scales are removed: what is not listed here does not exist.
+ */
+@import 'tailwindcss' source(none);
+@source './';
+/* Share images are drawn by Takumi: nothing written there may become a class of the site. */
+@source not './og';
+
+/*
+ * Fonts, self-hosted so that the files of the current language can be preloaded by name
+ * (ds/fonts.ts). A `* Fallback` family is Arial with the metrics of the web font, so that
+ * text does not move when the font arrives. Headings are always bold, so the heading
+ * fallbacks are measured against Arial Bold, at heading sizes (Bricolage has optical sizes).
+ */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/static/fonts/bricolage-grotesque-latin-opsz-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/static/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/static/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/static/fonts/instrument-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 95.5%;
+  ascent-override: 97.38%;
+  descent-override: 28.28%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 101.65%;
+  ascent-override: 95.42%;
+  descent-override: 24.59%;
+  line-gap-override: 0%;
+}
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --spacing: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --aspect-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+
+  /* Phone below sm, tablet below lg. */
+  --breakpoint-sm: 681px;
+  --breakpoint-lg: 1001px;
+
+  /* Fixed colours. Surfaces use the semantic colours further down instead. */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-ink: #1c120d;
+  --color-ink-raised: #2b1c14;
+  --color-ink-hover: #4a2411;
+  --color-ink-line: #4d3527;
+
+  --color-cream: #fffaf6;
+  --color-cream-line: #ecd9cc;
+  --color-peach: #ffe5d6;
+  --color-peach-line: #f0d3c1;
+
+  --color-sand: #e9c3ad;
+  --color-sand-soft: #ffe4d3;
+  --color-bark: #5e4638;
+  --color-clay: #75543f;
+  --color-rust: #a83a08;
+  --color-year: #b8410b;
+
+  --color-orange: #ff8a4c;
+  --color-orange-soft: #ffab7d;
+  --color-marker: #ffd0b0;
+
+  --color-forest: #0f3d34;
+  --color-forest-raised: #195246;
+  --color-forest-line: #2f6557;
+  --color-forest-ink: #0b3a34;
+  --color-foam: #eafaf4;
+
+  --color-mint: #e6f5f0;
+  --color-mint-strong: #d3f1ec;
+  --color-mint-line: #b5d6cc;
+  --color-leaf: #a9dccf;
+  --color-leaf-soft: #c6e4da;
+  --color-moss: #44504b;
+
+  --color-teal: #2a7068;
+  --color-teal-bright: #43998a;
+  --color-teal-check: #0c8a78;
+  --color-teal-ink: #0c5a4d;
+  --color-tip: #dff3ed;
+
+  --color-indigo: #312e81;
+  --color-indigo-deep: #1f1c5c;
+  --color-indigo-line: #57549f;
+  --color-periwinkle: #d3d5fb;
+  --color-periwinkle-soft: #eef0ff;
+
+  --color-violet: #4f46e5;
+  --color-violet-bright: #4338ca;
+  --color-violet-ink: #3730a3;
+  --color-violet-soft: #a5a1f5;
+  --color-violet-wash: #e8e7fd;
+
+  --color-iris: #5b57c9;
+  --color-iris-deep: #413da6;
+  --color-iris-bright: #8f8bff;
+  --color-iris-wash: #f5f6ff;
+
+  --color-lilac: #eceaff;
+  --color-lilac-line: #d5d8f5;
+  --color-lavender: #cfccfb;
+  --color-slate-blue: #4e5273;
+  --color-night-blue: #14162b;
+
+  --color-navy: #0b2a63;
+  --color-navy-ink: #0b2147;
+  --color-navy-line: #2c5596;
+  --color-blue: #1565c0;
+
+  --color-sky: #e6eef6;
+  --color-sky-line: #b9cbdf;
+  --color-sky-soft: #b9cdec;
+  --color-sky-muted: #43546d;
+
+  --color-yellow: #ffc62b;
+  --color-yellow-line: #d9a514;
+  --color-yellow-ink: #3b2600;
+  --color-amber-ink: #8a4b00;
+  --color-warn: #ffe08a;
+
+  --color-slate: #1b1f23;
+  --color-slate-muted: #5a646b;
+  --color-slate-line: #e3ebe8;
+
+  --color-success: #15803d;
+  --color-success-soft: #d9f2df;
+  --color-success-ink: #14532d;
+
+  --color-caution-soft: #ffe6cc;
+  --color-caution-ink: #7a3700;
+  --color-info-soft: #dbe9ff;
+  --color-info-ink: #173e80;
+  --color-danger: #b42318;
+  --color-star: #e06a00;
+
+  --color-newsprint: #f4efe3;
+  --color-newsprint-ink: #2b2618;
+  --color-stone: #e3e0dc;
+  --color-stone-ink: #4a4541;
+  --color-newsprint-line: #cfc7b4;
+  --color-newsprint-block: #c2b9a4;
+  --color-navy-raised: #17417f;
+  --color-sky-edge: #7fa4dc;
+  --color-sky-dim: #9db8e0;
+
+  /* The drawn hiring board of the Fractional First story, and its weak fit bar. */
+  --color-board: #f7f6fa;
+  --color-board-column: #ecebf1;
+  --color-board-chip: #e9e7f0;
+  --color-board-ink: #1a1a1a;
+  --color-board-muted: #55525f;
+  --color-taupe: #b9a596;
+
+  --color-code-fg: #ffeadd;
+  --color-code-comment: #b99a87;
+  --color-code-string: #a5dfc9;
+  --color-code-keyword: #ff9d68;
+  --color-code-type: #ffd48f;
+  --color-code-constant: #c9c6ff;
+
+  /* Type */
+  --text-2xs: 0.8125rem;
+  --text-2xs--line-height: 1.4;
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.5;
+  --text-lg: clamp(1.1875rem, 1.1327rem + 0.225vw, 1.3125rem);
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.42;
+  --text-lead: clamp(1.375rem, 1.2107rem + 0.674vw, 1.75rem);
+  --text-lead--line-height: 1.38;
+  --text-2xl: clamp(1.4375rem, 1.3553rem + 0.337vw, 1.625rem);
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(1.5625rem, 1.3708rem + 0.787vw, 2rem);
+  --text-3xl--line-height: 1.18;
+  --text-4xl: clamp(1.875rem, 1.6011rem + 1.124vw, 2.5rem);
+  --text-4xl--line-height: 1.12;
+  --text-5xl: clamp(2.25rem, 1.8666rem + 1.573vw, 3.125rem);
+  --text-5xl--line-height: 1.08;
+  --text-6xl: clamp(2.875rem, 1.5534rem + 3.371vw, 4.25rem);
+  --text-6xl--line-height: 1.04;
+  /* The h1. A screen under 384px caps it (43px at 360), so that a long title does not stack. */
+  --text-7xl: min(12vw, clamp(2.875rem, 2.0534rem + 3.371vw, 4.75rem));
+  --text-7xl--line-height: 1.02;
+  /* The h1 on a small phone. */
+  --text-display-phone: 2.5rem;
+  --text-display-phone--line-height: 1;
+  --text-8xl: clamp(2.875rem, 0.966rem + 10.653vw, 5.5rem);
+  --text-8xl--line-height: 1;
+  --text-9xl: clamp(5.5rem, 4.6236rem + 3.596vw, 7.5rem);
+  --text-9xl--line-height: 0.9;
+  /* 32px at 320, the full size again from 337px. */
+  --text-stat: min(60vw - 10rem, clamp(2.625rem, 2.132rem + 2.022vw, 3.75rem));
+  --text-stat--line-height: 1;
+  /* The large section titles of the home page. */
+  --text-section: min(10.4vw, clamp(2.375rem, 4.5vw, 4rem));
+  --text-section--line-height: 1.04;
+  /* Posts: running text, the h2 and the pull quote, and the title of the post. */
+  --text-prose: clamp(1.125rem, 1.1rem + 0.1vw, 1.1875rem);
+  --text-prose--line-height: 1.56;
+  --text-title: clamp(1.8125rem, 1.6rem + 0.9vw, 2.25rem);
+  --text-title--line-height: 1.15;
+  --text-post-title: clamp(2.375rem, 1.44rem + 3.9vw, 4.25rem);
+  --text-post-title--line-height: 1.03;
+
+  /* The big "before, after" pair of numbers. */
+  --text-score: clamp(3.5rem, 2.4rem + 4.5vw, 4.25rem);
+  --text-score--line-height: 1;
+  /* The title of the next story: one size on every screen. */
+  --text-next: 2rem;
+  --text-next--line-height: 1.18;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-tighter: -0.035em;
+  --tracking-tight: -0.022em;
+  --tracking-snug: -0.01em;
+
+  --leading-crush: 0.8;
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-relaxed: 1.65;
+
+  /*
+   * Spacing and sizes, in steps of 4px: `p-4` is 16px. The scale is closed: round a new size
+   * to the nearest step (tests/tokens-scale.test.ts counts them).
+   */
+  --spacing-0: 0rem;
+  --spacing-0\.5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1\.5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-2\.5: 0.625rem;
+  --spacing-3: 0.75rem;
+  --spacing-3\.5: 0.875rem;
+  --spacing-4: 1rem;
+  --spacing-4\.5: 1.125rem;
+  --spacing-5: 1.25rem;
+  --spacing-5\.5: 1.375rem;
+  --spacing-6: 1.5rem;
+  --spacing-6\.5: 1.625rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-9: 2.25rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-13: 3.25rem;
+  --spacing-14: 3.5rem;
+  --spacing-15: 3.75rem;
+  --spacing-16: 4rem;
+  --spacing-18: 4.5rem;
+  --spacing-20: 5rem;
+  --spacing-21: 5.25rem;
+  --spacing-22: 5.5rem;
+  --spacing-24: 6rem;
+  --spacing-26: 6.5rem;
+  --spacing-30: 7.5rem;
+  --spacing-38: 9.5rem;
+  --spacing-48: 12rem;
+  --spacing-52: 13rem;
+  --spacing-64: 16rem;
+  --spacing-72: 18rem;
+  --spacing-80: 20rem;
+  --spacing-96: 24rem;
+  --spacing-105: 26.25rem;
+  --spacing-115: 28.75rem;
+  --spacing-120: 30rem;
+  --spacing-140: 35rem;
+  --spacing-165: 41.25rem;
+  --spacing-190: 47.5rem;
+  --spacing-bleed: max(4rem, calc(50vw - 36rem));
+  /* The space above and below a story of the home page: 56px on a phone, 96px when wide. */
+  --spacing-section: clamp(3.5rem, 6.6vw, 6rem);
+
+  /* Shapes of pictures that no simple ratio gives. */
+  --aspect-video: 16 / 9;
+  /* The cover of a post on a wide screen. */
+  --aspect-banner: 27 / 10;
+  /* A product screen on a desktop. */
+  --aspect-screen: 21 / 10;
+  /* A product screen on a phone: the whole device beside `screen`, or a short crop of it. */
+  --aspect-device: 16 / 25;
+  --aspect-crop: 51 / 50;
+
+  /* Parts of a parent that one composition needs. */
+  /* A quote of the swiped row: the next one shows beside it. */
+  --width-peek: 84%;
+  /* The device of a story on a phone, and the phone beside a desktop screen. */
+  --width-device: 85%;
+  --width-handset: 23%;
+  /* How far the portrait of the home page sits left of the middle. */
+  --translate-face: 52%;
+  --translate-face-narrow: 57%;
+
+  /* Widths */
+  --container-sm: 20rem;
+  --container-lg: 28rem;
+  --container-2xl: 40rem;
+  --container-article: 43.75rem;
+  /* 1280px of content between the 64px sides of the mockups. */
+  --container-page: 88rem;
+  /* Line lengths, in the element's own font size. */
+  --container-heading: 16em;
+  --container-measure: 27em;
+  --container-measure-wide: 34em;
+  /* Narrower than this, a small phone: a container query (`@max-phone:`). */
+  --container-phone: 22.5rem;
+  /* Narrower than this, a small phone: a container query (`@max-phone:`). */
+
+  /* Columns for `Split` and rows of fixed shape. */
+  --grid-template-columns-split-even: minmax(0, 1fr) minmax(0, 1fr);
+  --grid-template-columns-split-4-7: minmax(0, 4fr) minmax(0, 7fr);
+  --grid-template-columns-split-5-7: minmax(0, 5fr) minmax(0, 7fr);
+  --grid-template-columns-split-7-5: minmax(0, 7fr) minmax(0, 5fr);
+  --grid-template-columns-split-7-6: minmax(0, 7fr) minmax(0, 6fr);
+  --grid-template-columns-split-end: minmax(0, 1fr) auto;
+  --grid-template-columns-split-8-5: minmax(0, 8fr) minmax(0, 5fr);
+  --grid-template-columns-split-5-8: minmax(0, 5fr) minmax(0, 8fr);
+  --grid-template-columns-split-hero: minmax(0, 1fr) minmax(0, 1.24fr);
+  --grid-template-columns-split-bleed: minmax(0, 1.32fr) minmax(0, 1fr);
+  --grid-template-columns-split-contact: minmax(0, 1.08fr) minmax(0, 1fr);
+  --grid-template-columns-split-end-start: auto minmax(0, 1fr);
+  /* Two halves, but the name in the footer never breaks over two lines. */
+  --grid-template-columns-footer: minmax(max-content, 1fr) minmax(0, 1fr);
+  /* The label column gives way when the text is large. */
+  --grid-template-columns-facts: min(6.875rem, 40%) minmax(0, 1fr);
+  /* A ranked list, a list of sources and the rows of work handed to agents. */
+  --grid-template-columns-rank: 2.25rem minmax(0, 1fr) 9.375rem;
+  --grid-template-columns-rank-phone: 1.5rem minmax(0, 1fr) 3.875rem;
+  --grid-template-columns-source: 9.375rem minmax(0, 1fr);
+  --grid-template-columns-handover: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  /* A job on the career page: year, company, what I did. Narrower on tablet. */
+  --grid-template-columns-job: 9.375rem minmax(0, 5fr) minmax(0, 6fr);
+  --grid-template-columns-job-tablet: 6.875rem minmax(0, 1fr);
+  --grid-template-columns-figure: 4.5rem minmax(0, 1fr);
+  --grid-template-columns-figure-phone: 3.75rem minmax(0, 1fr);
+  --grid-template-columns-thumb: 11.875rem minmax(0, 1fr);
+  --grid-template-columns-thumb-phone: minmax(0, 1fr) 5.75rem;
+  /* A year of the blog archive, and a related post. */
+  --grid-template-columns-year: minmax(0, 3fr) minmax(0, 9fr);
+  --grid-template-columns-related: 6.5rem minmax(0, 1fr);
+  --grid-template-columns-related-wide: 12.5rem minmax(0, 1fr);
+  /* The Mozayedegar story: screenshots, before and after, the newspaper and its steps. */
+  --grid-template-columns-shot: minmax(0, 87fr) minmax(0, 13fr);
+  --grid-template-columns-before-after: minmax(0, 5fr) 5.625rem minmax(0, 7fr);
+  --grid-template-columns-band: minmax(0, 4fr) minmax(0, 8fr);
+  --grid-template-columns-paper: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 3fr);
+  --grid-template-columns-paper-phone: minmax(0, 1fr) minmax(0, 6fr) minmax(0, 1fr);
+  --grid-template-columns-step: 2.5rem minmax(0, 1fr) minmax(0, 1fr);
+  --grid-template-columns-step-phone: 1.875rem minmax(0, 1fr);
+  --grid-template-columns-agent: 9.375rem minmax(0, 1fr);
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
+}
+
+/* Semantic colours: `inline`, so that a utility reads the variable of the nearest tone. */
+@theme inline {
+  --color-surface: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-mark: var(--mark);
+  --color-backdrop: var(--backdrop);
+  --color-card: var(--card);
+  --color-card-fg: var(--card-fg);
+  --color-button: var(--button);
+  --color-button-fg: var(--button-fg);
+  --color-button-hover: var(--button-hover);
+
+  --font-heading: var(--family-heading);
+  --font-body: var(--family-body);
+  --font-mono: var(--family-mono);
+  --font-serif: var(--family-serif);
+
+  --shadow-card: 0 18px 40px -12px rgb(92 38 10 / 0.38), 0 0 0 1px rgb(92 38 10 / 0.08);
+  --shadow-menu: 0 24px 40px -20px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 30px 60px -20px rgb(8 6 40 / 0.6);
+  --shadow-outline: 0 0 0 1px var(--line);
+  --shadow-raised: 0 1px 2px rgb(20 16 40 / 0.12);
+  --shadow-paper: 0 24px 50px -26px rgb(11 33 71 / 0.6);
+}
+
+/*
+ * Tones. `data-tone` on a surface sets every semantic colour inside it.
+ * tests/contrast.test.ts checks each text and background pair against WCAG AA.
+ */
+:root,
+[data-tone='cream'] {
+  --bg: var(--color-cream);
+  --fg: var(--color-ink);
+  --muted: var(--color-bark);
+  --line: var(--color-cream-line);
+  --accent: var(--color-rust);
+  --mark: var(--color-orange);
+  /* Behind a cut-out face. Every tone but orange keeps this. */
+  --backdrop: var(--color-orange);
+  --card: var(--color-white);
+  --card-fg: var(--color-ink);
+  --card-muted: var(--color-bark);
+  --card-line: var(--color-cream-line);
+  --card-accent: var(--color-rust);
+  --button: var(--color-ink);
+  --button-fg: var(--color-sand-soft);
+  --button-hover: var(--color-ink-hover);
+}
+
+[data-tone='peach'] {
+  --bg: var(--color-peach);
+  --fg: var(--color-ink);
+  --muted: var(--color-clay);
+  --line: var(--color-peach-line);
+  --accent: var(--color-rust);
+  --mark: var(--color-orange);
+  --card: var(--color-white);
+  --card-fg: var(--color-ink);
+  --card-muted: var(--color-bark);
+  --card-line: var(--color-cream-line);
+  --card-accent: var(--color-rust);
+  --button: var(--color-ink);
+  --button-fg: var(--color-sand-soft);
+  --button-hover: var(--color-ink-hover);
+}
+
+[data-tone='paper'] {
+  --bg: var(--color-white);
+  --fg: var(--color-slate);
+  --muted: var(--color-slate-muted);
+  --line: var(--color-slate-line);
+  --accent: var(--color-year);
+  --mark: var(--color-orange);
+  --card: var(--color-cream);
+  --card-fg: var(--color-ink);
+  --card-muted: var(--color-bark);
+  --card-line: var(--color-cream-line);
+  --card-accent: var(--color-rust);
+  --button: var(--color-ink);
+  --button-fg: var(--color-sand-soft);
+  --button-hover: var(--color-ink-hover);
+}
+
+[data-tone='orange'] {
+  --bg: var(--color-orange);
+  --fg: var(--color-ink);
+  --muted: var(--color-ink-hover);
+  --line: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  --accent: var(--color-ink);
+  --mark: var(--color-ink);
+  --backdrop: var(--color-cream);
+  --card: var(--color-white);
+  --card-fg: var(--color-slate);
+  --card-muted: var(--color-slate-muted);
+  --card-line: var(--color-slate-line);
+  --card-accent: var(--color-violet-bright);
+  --button: var(--color-ink);
+  --button-fg: var(--color-sand-soft);
+  --button-hover: var(--color-ink-hover);
+}
+
+[data-tone='ink'] {
+  --bg: var(--color-ink);
+  --fg: var(--color-sand-soft);
+  --muted: var(--color-sand);
+  --line: var(--color-ink-line);
+  --accent: var(--color-orange);
+  --mark: var(--color-orange);
+  --card: var(--color-ink-raised);
+  --card-fg: var(--color-code-fg);
+  --card-muted: var(--color-sand);
+  --card-line: var(--color-ink-line);
+  --card-accent: var(--color-orange);
+  --button: var(--color-orange);
+  --button-fg: var(--color-ink);
+  --button-hover: var(--color-orange-soft);
+}
+
+[data-tone='night'] {
+  --bg: var(--color-black);
+  --fg: var(--color-sand-soft);
+  --muted: var(--color-sand);
+  --line: var(--color-ink-line);
+  --accent: var(--color-orange);
+  --mark: var(--color-orange);
+  --card: var(--color-ink);
+  --card-fg: var(--color-sand-soft);
+  --card-muted: var(--color-sand);
+  --card-line: var(--color-ink-line);
+  --card-accent: var(--color-orange);
+  --button: var(--color-orange);
+  --button-fg: var(--color-ink);
+  --button-hover: var(--color-orange-soft);
+}
+
+[data-tone='green'] {
+  --bg: var(--color-forest);
+  --fg: var(--color-foam);
+  --muted: var(--color-leaf-soft);
+  --line: var(--color-forest-line);
+  --accent: var(--color-leaf);
+  --mark: var(--color-orange);
+  --card: var(--color-forest-raised);
+  --card-fg: var(--color-foam);
+  --card-muted: var(--color-leaf-soft);
+  --card-line: var(--color-forest-line);
+  --card-accent: var(--color-leaf);
+  --button: var(--color-foam);
+  --button-fg: var(--color-forest);
+  --button-hover: var(--color-leaf-soft);
+}
+
+[data-tone='mint'] {
+  --bg: var(--color-mint);
+  --fg: var(--color-ink);
+  --muted: var(--color-moss);
+  --line: var(--color-mint-line);
+  --accent: var(--color-teal-ink);
+  --mark: var(--color-orange);
+  --card: var(--color-white);
+  --card-fg: var(--color-slate);
+  --card-muted: var(--color-slate-muted);
+  --card-line: var(--color-slate-line);
+  --card-accent: var(--color-teal-ink);
+  --button: var(--color-forest);
+  --button-fg: var(--color-foam);
+  --button-hover: var(--color-forest-raised);
+}
+
+[data-tone='indigo'] {
+  --bg: var(--color-indigo);
+  --fg: var(--color-periwinkle-soft);
+  --muted: var(--color-periwinkle);
+  --line: var(--color-indigo-line);
+  --accent: var(--color-yellow);
+  --mark: var(--color-orange);
+  --card: var(--color-white);
+  --card-fg: var(--color-night-blue);
+  --card-muted: var(--color-slate-blue);
+  --card-line: var(--color-lilac-line);
+  --card-accent: var(--color-violet);
+  --button: var(--color-periwinkle-soft);
+  --button-fg: var(--color-indigo);
+  --button-hover: var(--color-periwinkle);
+}
+
+[data-tone='lilac'] {
+  --bg: var(--color-lilac);
+  --fg: var(--color-indigo-deep);
+  --muted: var(--color-slate-blue);
+  --line: var(--color-lilac-line);
+  --accent: var(--color-violet-bright);
+  --mark: var(--color-violet);
+  --card: var(--color-white);
+  --card-fg: var(--color-night-blue);
+  --card-muted: var(--color-slate-blue);
+  --card-line: var(--color-lilac-line);
+  --card-accent: var(--color-violet);
+  --button: var(--color-indigo);
+  --button-fg: var(--color-periwinkle-soft);
+  --button-hover: var(--color-indigo-deep);
+}
+
+[data-tone='lavender'] {
+  --bg: var(--color-lavender);
+  --fg: var(--color-indigo-deep);
+  --muted: var(--color-slate-blue);
+  --line: var(--color-violet-soft);
+  --accent: var(--color-violet-ink);
+  --mark: var(--color-violet);
+  --card: var(--color-white);
+  --card-fg: var(--color-night-blue);
+  --card-muted: var(--color-slate-blue);
+  --card-line: var(--color-lilac-line);
+  --card-accent: var(--color-violet);
+  --button: var(--color-indigo-deep);
+  --button-fg: var(--color-white);
+  --button-hover: var(--color-indigo);
+}
+
+[data-tone='navy'] {
+  --bg: var(--color-navy);
+  --fg: var(--color-sky);
+  --muted: var(--color-sky-soft);
+  --line: var(--color-navy-line);
+  --accent: var(--color-yellow);
+  --mark: var(--color-yellow);
+  --card: var(--color-white);
+  --card-fg: var(--color-navy-ink);
+  --card-muted: var(--color-sky-muted);
+  --card-line: var(--color-sky-line);
+  --card-accent: var(--color-blue);
+  --button: var(--color-yellow);
+  --button-fg: var(--color-navy-ink);
+  --button-hover: var(--color-warn);
+}
+
+[data-tone='sky'] {
+  --bg: var(--color-sky);
+  --fg: var(--color-navy-ink);
+  --muted: var(--color-sky-muted);
+  --line: var(--color-sky-line);
+  --accent: var(--color-blue);
+  --mark: var(--color-orange);
+  --card: var(--color-white);
+  --card-fg: var(--color-navy-ink);
+  --card-muted: var(--color-sky-muted);
+  --card-line: var(--color-sky-line);
+  --card-accent: var(--color-blue);
+  --button: var(--color-navy);
+  --button-fg: var(--color-white);
+  --button-hover: var(--color-navy-ink);
+}
+
+[data-tone='yellow'] {
+  --bg: var(--color-yellow);
+  --fg: var(--color-navy-ink);
+  --muted: var(--color-yellow-ink);
+  --line: var(--color-yellow-line);
+  --accent: var(--color-navy-ink);
+  --mark: var(--color-navy);
+  --card: var(--color-white);
+  --card-fg: var(--color-navy-ink);
+  --card-muted: var(--color-sky-muted);
+  --card-line: var(--color-sky-line);
+  --card-accent: var(--color-amber-ink);
+  --button: var(--color-navy);
+  --button-fg: var(--color-white);
+  --button-hover: var(--color-navy-ink);
+}
+
+/* A story's cream band, written in the navy of the Mozayedegar story. */
+[data-tone='porcelain'] {
+  --bg: var(--color-cream);
+  --fg: var(--color-navy-ink);
+  --muted: var(--color-sky-muted);
+  --line: var(--color-cream-line);
+  --accent: var(--color-blue);
+  --mark: var(--color-yellow);
+  --card: var(--color-white);
+  --card-fg: var(--color-navy-ink);
+  --card-muted: var(--color-sky-muted);
+  --card-line: var(--color-sky-line);
+  --card-accent: var(--color-blue);
+  --button: var(--color-navy);
+  --button-fg: var(--color-white);
+  --button-hover: var(--color-navy-ink);
+}
+
+/* A card without its own tone takes the card colours of the surface around it. */
+[data-card] {
+  --bg: var(--card);
+  --fg: var(--card-fg);
+  --muted: var(--card-muted);
+  --line: var(--card-line);
+  --accent: var(--card-accent);
+}
+
+/* The font families. --nf-mono comes from next/font (ds/fonts.ts). */
+:root {
+  --family-heading: 'Bricolage Grotesque', 'Bricolage Grotesque Fallback', sans-serif;
+  --family-body: 'Instrument Sans', 'Instrument Sans Fallback', sans-serif;
+  --family-mono: var(--nf-mono), ui-monospace, Menlo, monospace;
+  /* Printed matter only (the newspaper on the Mozayedegar story): a system face. */
+  --family-serif: Georgia, 'Times New Roman', serif;
+
+  --shiki-foreground: var(--color-code-fg);
+  --shiki-background: var(--color-ink);
+  --shiki-token-comment: var(--color-code-comment);
+  --shiki-token-string: var(--color-code-string);
+  --shiki-token-string-expression: var(--color-code-string);
+  --shiki-token-keyword: var(--color-code-keyword);
+  --shiki-token-function: var(--color-code-type);
+  --shiki-token-parameter: var(--color-code-fg);
+  --shiki-token-constant: var(--color-code-constant);
+  --shiki-token-punctuation: var(--color-code-constant);
+  --shiki-token-link: var(--color-code-string);
+}
+
+@layer base {
+  /* The same colour as the focus ring, so that `transition-colors` has nothing to fade. */
+  * {
+    outline-color: var(--fg);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--family-body);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  [lang] {
+    font-family: var(--family-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--family-heading);
+    text-wrap: balance;
+  }
+
+  /*
+   * With large text a long word, an address or a number can be wider than a phone. It
+   * breaks then, and only then, instead of making the page scroll sideways.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--family-mono);
+    direction: ltr;
+    unicode-bidi: isolate;
+    /* `===`, `>=` and `--` are copied and read as typed. */
+    font-variant-ligatures: none;
+  }
+
+  /*
+   * The ring takes the text colour of the surface, not of the focused element: a button's
+   * own text colour is made for the button and vanishes outside it.
+   */
+  :focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  /*
+   * A link that fills a box with its own colours, or a card that clips, draws the ring
+   * inside: outside it would be clipped, or sit on a surface that `--fg` is not made for.
+   * The ring is an overlay, because a picture in the card paints over an inset outline.
+   * The transparent outline still shows with forced colours.
+   */
+  :is([data-tone], [data-card]) > a:focus-visible {
+    position: relative;
+    border-radius: inherit;
+    outline-color: transparent;
+    outline-offset: -6px;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      z-index: 1;
+      border: 3px solid var(--fg);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/*
+ * Posts and snippets (ds/prose). The components give each element its look; the space
+ * between elements and the markers that depend on their neighbours are here.
+ */
+@layer components {
+  [data-prose] {
+    display: flow-root;
+    overflow-wrap: break-word;
+  }
+
+  [data-prose] > :is(p, ul, ol) {
+    margin-block: 0 var(--spacing-5);
+  }
+  [data-prose] > [data-heading='2'] {
+    margin-block: var(--spacing-12) var(--spacing-3\.5);
+  }
+  [data-prose] > :is([data-heading='3'], h4) {
+    margin-block: var(--spacing-8) var(--spacing-2\.5);
+  }
+  [data-prose] > [data-lead] {
+    margin-block: 0 var(--spacing-6\.5);
+  }
+  [data-prose] > [data-figure] {
+    margin-block: var(--spacing-7);
+  }
+  [data-prose] > [data-code] {
+    margin-block: var(--spacing-5) var(--spacing-6\.5);
+  }
+  [data-prose] > :is([data-callout], [data-details]) {
+    margin-block: 0 var(--spacing-5\.5);
+  }
+  [data-prose] > [data-table] {
+    margin-block: 0 var(--spacing-6\.5);
+  }
+  [data-prose] > [data-repo] {
+    margin-block: 0 var(--spacing-8);
+  }
+  [data-prose] > :is([data-pull], [data-quote]) {
+    margin-block: var(--spacing-8);
+  }
+  [data-prose] > hr {
+    margin-block: var(--spacing-9) var(--spacing-6\.5);
+  }
+  [data-prose] > :first-child {
+    margin-block-start: 0;
+  }
+  [data-prose] > :last-child {
+    margin-block-end: 0;
+  }
+  /* Inside a list item, a callout, a quote or a collapsible block. */
+  [data-flow] > * + * {
+    margin-block-start: var(--spacing-3);
+  }
+
+  /* Here and not as a utility, so that the phone rule below can square the corners. */
+  [data-code] {
+    border-radius: var(--radius-lg);
+  }
+
+  /* Phone: code and wide pictures run from edge to edge. */
+  @media (width < 681px) {
+    [data-prose] > [data-heading='2'] {
+      margin-block: var(--spacing-9) var(--spacing-2\.5);
+    }
+    [data-prose] > [data-code] {
+      margin-block: var(--spacing-4\.5) var(--spacing-5\.5);
+    }
+    [data-prose] > :is([data-code], [data-wide]) {
+      margin-inline: calc(-1 * var(--spacing-5));
+    }
+    [data-prose] > [data-code] {
+      border-radius: 0;
+    }
+    [data-prose] > [data-wide] figcaption {
+      padding-inline: var(--spacing-5);
+    }
+  }
+
+  /* A dash before a bullet, a number before an ordered item. */
+  [data-list] > li {
+    position: relative;
+    padding-block: var(--spacing-1\.5);
+  }
+  [data-list] > li > [data-list] {
+    margin-block-start: var(--spacing-1\.5);
+  }
+  ul[data-list]:not(.contains-task-list) > li {
+    padding-inline-start: var(--spacing-8);
+  }
+  ul[data-list]:not(.contains-task-list) > li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.375rem + 0.5lh - 2px);
+    width: 0.875rem;
+    height: 4px;
+    border-radius: var(--radius-xs);
+    background: var(--color-orange);
+  }
+  ol[data-list] > li {
+    padding-inline-start: var(--spacing-11);
+  }
+  ol[data-list] > li::before {
+    content: counter(list-item);
+    position: absolute;
+    inset-inline-start: 0;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  @media (width < 681px) {
+    ol[data-list] > li {
+      padding-inline-start: var(--spacing-9);
+    }
+  }
+
+  /* Task lists. The boxes are the disabled inputs of GitHub Markdown. */
+  .contains-task-list > li {
+    padding-inline-start: var(--spacing-10);
+  }
+  .contains-task-list > li input[type='checkbox'] {
+    appearance: none;
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.375rem + 0.5lh - 0.75rem);
+    display: grid;
+    place-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--fg);
+    border-radius: var(--radius-sm);
+  }
+  .contains-task-list > li input[type='checkbox']:checked {
+    border-color: var(--color-teal-check);
+    background: var(--color-teal-check);
+  }
+  .contains-task-list > li input[type='checkbox']:checked::after {
+    content: '';
+    width: 0.4rem;
+    height: 0.75rem;
+    margin-block-start: calc(-1 * var(--spacing-0\.5));
+    border: solid var(--color-white);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+
+  [data-inline-code] {
+    font-size: 0.88em;
+  }
+  :is(h1, h2, h3, h4, [data-code]) [data-inline-code] {
+    background: none;
+    padding: 0;
+  }
+
+  /*
+   * A heading and its `#`, which stands after the last word: the box has the size of the
+   * heading, and the heading runs inline in it.
+   */
+  [data-heading] {
+    font-family: var(--family-heading);
+    text-wrap: balance;
+  }
+  [data-heading='2'] {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+  }
+  [data-heading='3'] {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+  }
+  [data-heading] > :is(h2, h3) {
+    display: inline;
+  }
+
+  /* The `#` of a heading shows when the heading is hovered or the link has focus. */
+  [data-heading-anchor] {
+    opacity: 0;
+  }
+  [data-heading]:hover > [data-heading-anchor],
+  [data-heading-anchor]:focus-visible {
+    opacity: 1;
+  }
+
+  /* Code blocks, as rehype-pretty-code writes them at build time. */
+  [data-code] code {
+    display: grid;
+    min-width: 100%;
+    width: max-content;
+  }
+
+  [data-line] {
+    padding-inline: var(--spacing-5);
+    border-inline-start: 4px solid transparent;
+  }
+
+  [data-highlighted-line],
+  [data-line].highlighted {
+    background: color-mix(in srgb, var(--color-orange) 18%, transparent);
+    border-inline-start-color: var(--color-orange);
+  }
+
+  [data-line].diff.add {
+    background: color-mix(in srgb, var(--color-teal-bright) 22%, transparent);
+  }
+
+  [data-line].diff.remove {
+    background: color-mix(in srgb, var(--color-danger) 28%, transparent);
+  }
+
+  code[data-line-numbers] {
+    counter-reset: line;
+  }
+  code[data-line-numbers] > [data-line]::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 1.6em;
+    margin-inline-end: var(--spacing-4);
+    text-align: end;
+    color: var(--color-code-comment);
+    user-select: none;
+  }
+
+  code:has(> .diff) > [data-line]::before {
+    content: ' ';
+    display: inline-block;
+    width: 1.25em;
+    font-weight: 700;
+    white-space: pre;
+    user-select: none;
+  }
+  code > [data-line].diff.add::before {
+    content: '+';
+  }
+  code > [data-line].diff.remove::before {
+    content: '-';
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
