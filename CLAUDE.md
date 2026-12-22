@@ -87,6 +87,9 @@ Rules when creating or editing posts:
    starts at `h2`. Don't skip levels.
 7. **Images**: descriptive `alt` text always; hero image required in
    frontmatter (used on the share image and in JSON-LD).
+   A picture inside a post has no border and no rounded corners of its own: the page draws
+   the frame. A cover fills its file edge to edge, with its content near the centre,
+   because each page crops it in another shape.
 8. **Structured data**: don't hand-roll `<script type="application/ld+json">`.
 9. Slugs are permanent once published (renaming breaks URLs; if unavoidable,
    add a redirect in `next.config.ts`).
