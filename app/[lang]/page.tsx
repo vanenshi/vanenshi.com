@@ -51,11 +51,11 @@ export default async function HomePage() {
         <HomeHero
           title={content.title}
           intro={content.intro}
-          cta={{
-            label: hero.cta,
-            href: `mailto:${siteConfig.email}?subject=${encodeURIComponent(hero.ctaSubject)}`,
-          }}
           work={{ label: hero.work, href: '#work' }}
+          contact={{
+            label: hero.contact,
+            href: `mailto:${siteConfig.email}?subject=${encodeURIComponent(hero.contactSubject)}`,
+          }}
           proof={{
             label: hero.proof,
             href: '#about',

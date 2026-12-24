@@ -1,3 +1,4 @@
+import { TileRow } from '@/ds/patterns/tile-row';
 import { AvatarStack, Avatar } from '@/ds/primitives/avatar';
 import { Badge } from '@/ds/primitives/badge';
 import { Button } from '@/ds/primitives/button';
@@ -12,8 +13,10 @@ import type { Href } from '@/lib/i18n';
 type HomeHeroProps = {
   title: string;
   intro: string;
-  cta: { label: string; href: Href };
+  /** The button. */
   work: { label: string; href: Href };
+  /** The link beside it. A phone has the contact button of the site header instead. */
+  contact: { label: string; href: Href };
   /** The faces under the buttons, and the way to what these people say. */
   proof: { label: string; href: Href; faces: string[] };
   portrait: { src: string; alt: string; placeholder: `data:image/${string}` };
@@ -29,8 +32,8 @@ type HomeHeroProps = {
 export function HomeHero({
   title,
   intro,
-  cta,
   work,
+  contact,
   proof,
   portrait,
   profile,
@@ -43,17 +46,20 @@ export function HomeHero({
         {/* The pull at the top takes back the padding of `PageHero`. */}
         <div className="-mt-5 grid grid-cols-1 items-end pb-9 sm:pb-0 lg:-mt-11 lg:grid-cols-split-hero">
           <div className="relative z-4 min-w-0 pt-3.5 sm:pt-7 sm:pb-10 lg:self-center">
+            <div className="mb-4.5 sm:mb-7">
+              <TileRow />
+            </div>
             <Heading level={1} size="hero">
-              {title}
+              <span className="uppercase">{title}</span>
             </Heading>
             <p className="mt-3.5 max-w-measure text-base sm:mt-6 sm:text-lg">{intro}</p>
             <div className="mt-5 flex flex-col gap-x-6 gap-y-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href={cta.href} block>
-                {cta.label}
+              <Button href={work.href} block>
+                {work.label}
               </Button>
               <div className="hidden sm:block">
-                <Link href={work.href} variant="underline">
-                  {work.label}
+                <Link href={contact.href} variant="underline">
+                  {contact.label}
                 </Link>
               </div>
             </div>
