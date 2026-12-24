@@ -4,7 +4,7 @@ export const en: FractionalFirstContent = {
   meta: {
     title: 'AI recruiting agents: rebuilding a search firm',
     description:
-      'A senior AI engineer’s case study: AI agents that find and rank senior leaders with reasons, remember what is said in meetings and leave the decision to people.',
+      'How I’m rebuilding a search firm around AI: agents find and rank senior leaders with reasons, remember meetings and leave the decision to people.',
   },
   title: 'I’m rebuilding a search firm around AI agents',
   productName: 'Fractional First',
