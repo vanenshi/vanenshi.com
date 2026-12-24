@@ -35,7 +35,7 @@ export const en: CareerContent = {
         year: '2026',
         company: 'Fractional First',
         role: 'Senior Product and AI Engineer',
-        dates: 'October 2026 to today, part-time, remote',
+        dates: 'October 2026 to today, full-time, remote',
         text: 'I turn an executive search firm’s knowledge into agents that search, write and check.',
         story: {
           href: '/work/fractional-first',
@@ -74,7 +74,7 @@ export const en: CareerContent = {
         company: 'Roombadi',
         role: 'Software Engineer, backend and mobile',
         dates: 'July 2021 to February 2023',
-        text: 'I took a roommate app from its first version to more than 100,000 people, with live chat and matching by location.',
+        text: 'I built a roommate app from zero and took it to more than 100,000 people, with live chat and matching by location.',
       },
       {
         year: '2019',
