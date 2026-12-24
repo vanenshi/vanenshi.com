@@ -4,17 +4,17 @@ const auctionsPhone = 'Car and pickup auctions on Mozayedegar, on a phone';
 
 export const en: HomeContent = {
   meta: {
-    title: 'Amir Shekari - Senior AI engineer for startups',
+    title: 'Amir Shekari - Technical co-founder and CTO',
     description:
-      'Senior AI engineer for startups. I build AI agents that turn what a company knows into finished work, check it and recover when something breaks.',
+      'I rebuild companies around AI. I’m a technical co-founder and CTO: I turn what a company knows into agents that do the work, check it and recover from errors.',
   },
-  title: 'I build AI your team can rely on.',
+  title: 'I rebuild companies around AI.',
   intro:
-    'I’m a senior AI engineer for startups. I turn what a company knows into agents that do the work, check it and recover when something breaks.',
+    'I’m a technical co-founder and CTO. I turn what a company knows into agents that do the work, check it and recover when something breaks.',
   hero: {
-    cta: 'Tell me about your project',
-    ctaSubject: 'An AI project',
     work: 'See my work',
+    contact: 'Write to me',
+    contactSubject: 'Hello from your site',
     proof: 'Read what clients and teammates say',
     portraitAlt: 'Amir Shekari with arms crossed',
     profile: {

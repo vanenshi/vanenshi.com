@@ -11,10 +11,10 @@ export type HomeContent = {
   title: string;
   intro: string;
   hero: {
-    cta: string;
-    /** Subject of the mail that the button opens. */
-    ctaSubject: string;
     work: string;
+    contact: string;
+    /** Subject of the mail that the contact link opens. */
+    contactSubject: string;
     proof: string;
     portraitAlt: string;
     /** The three small cards around the portrait, one for each product and one person. */

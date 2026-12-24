@@ -2,7 +2,7 @@ import type { SiteContent } from './types';
 
 export const en: SiteContent = {
   name: 'Amir Shekari',
-  role: 'Senior AI engineer for startups',
+  role: 'Technical co-founder and CTO',
   nav: {
     main: 'Main',
     skip: 'Skip to content',
