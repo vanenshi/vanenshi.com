@@ -4,7 +4,7 @@ export const en: PeygirContent = {
   meta: {
     title: 'An AI project manager that decides and does the work',
     description:
-      'Peygir AI is a project manager for software teams: it makes the plan, works in GitLab and asks before big decisions. An internal product, in development.',
+      'Peygir AI replaced the project manager at Mozayedegar: it makes the plan, works in GitLab, unblocks people and asks a person before big decisions.',
   },
   title: 'An AI project manager that decides and does the work',
   productName: 'Peygir AI',
@@ -12,7 +12,7 @@ export const en: PeygirContent = {
     { label: 'What it is', value: 'An AI agent for software teams' },
     { label: 'My role', value: 'I design and build it' },
     { label: 'Works with', value: 'GitLab and team chat' },
-    { label: 'Status', value: 'Internal product, in development' },
+    { label: 'Status', value: 'In use at Mozayedegar every day' },
   ],
   shotAlt: 'Peygir AI explains how a change to the plan moves the dates of 2 goals',
   problem: {
@@ -163,9 +163,9 @@ export const en: PeygirContent = {
       },
     ],
   },
-  firstVersion: {
-    title: 'The first version ran our real sprints',
-    text: 'I called it PM Copilot and used it at Mozayedegar. Now I’m building Peygir AI from those lessons.',
+  result: {
+    title: 'It runs our real sprints',
+    text: 'At Mozayedegar, Peygir AI replaced the project manager completely, and I improve it every day. The first version was called PM Copilot.',
     stats: [
       { value: '4', label: 'products planned with it' },
       { value: '8', label: 'engineers worked from its plans' },
