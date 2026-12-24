@@ -68,8 +68,18 @@ export default async function HomePage() {
         />
       </PageHero>
       <Main>
-        <WindowStory
+        <DeviceStory
           id="work"
+          tone="sky"
+          title={marketplace.title}
+          text={marketplace.text}
+          link={{ href: '/work/mozayedegar', label: marketplace.link }}
+          desktop={marketplace.desktop}
+          phone={marketplace.phone}
+          phoneTop={marketplace.phoneTop}
+        />
+        <WindowStory
+          id="fractional-first"
           tone="green"
           title={search.title}
           intro={search.intro}
@@ -106,16 +116,6 @@ export default async function HomePage() {
             width: 1200,
             height: 2110,
           }}
-        />
-        <DeviceStory
-          id="mozayedegar"
-          tone="sky"
-          title={marketplace.title}
-          text={marketplace.text}
-          link={{ href: '/work/mozayedegar', label: marketplace.link }}
-          desktop={marketplace.desktop}
-          phone={marketplace.phone}
-          phoneTop={marketplace.phoneTop}
         />
         <QuoteWall
           id="about"
