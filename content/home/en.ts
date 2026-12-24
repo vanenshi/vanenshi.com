@@ -68,7 +68,7 @@ export const en: HomeContent = {
   assistant: {
     title: 'An AI project manager that decides and does the work',
     intro:
-      'Peygir watches the code and the chat, and makes a new plan when something changes. I built the first version for my own team.',
+      'Peygir watches the code and the chat, and makes a new plan when something changes. I built the first version for my own team, and it is still in development.',
     points: [
       { title: 'It runs the week.', text: 'It estimates, plans, unblocks people and keeps goals on track.' },
       { title: 'It learns the company.', text: 'It knows who is strong in what, and how the team works.' },

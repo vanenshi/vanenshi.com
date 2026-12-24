@@ -4,7 +4,7 @@ export const en: MozayedegarContent = {
   meta: {
     title: 'Case study: an LLM data pipeline and AI agents',
     description:
-      'A senior AI engineer’s case study: LLMs turn printed auction notices into searchable listings, 4x more than by hand, and agents plan and check the code.',
+      'How I rebuilt my auction startup around AI: LLMs turn printed auction notices into searchable listings, 4x more than by hand, and agents plan and check code.',
   },
   title: 'I turned an auction startup into an AI-\u2060native company',
   productName: 'Mozayedegar',
