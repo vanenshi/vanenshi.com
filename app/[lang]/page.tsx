@@ -80,25 +80,6 @@ export default async function HomePage() {
           phone={marketplace.phone}
           phoneTop={marketplace.phoneTop}
         />
-        <WindowStory
-          id="fractional-first"
-          tone="green"
-          title={search.title}
-          intro={search.intro}
-          pillars={search.pillars}
-          link={{ href: '/work/fractional-first', label: search.link }}
-          run={{
-            product: search.run.product,
-            request: search.run.request,
-            steps: search.run.steps,
-            question: search.run.question,
-            screenshot: {
-              alt: search.run.screenshotAlt,
-              wide: '/static/images/fractional-first-profile.webp',
-              phone: '/static/images/fractional-first-profile-phone.webp',
-            },
-          }}
-        />
         <BleedStory
           id="peygir"
           tone="indigo"
@@ -117,6 +98,25 @@ export default async function HomePage() {
             alt: assistant.phoneAlt,
             width: 1200,
             height: 2110,
+          }}
+        />
+        <WindowStory
+          id="fractional-first"
+          tone="green"
+          title={search.title}
+          intro={search.intro}
+          pillars={search.pillars}
+          link={{ href: '/work/fractional-first', label: search.link }}
+          run={{
+            product: search.run.product,
+            request: search.run.request,
+            steps: search.run.steps,
+            question: search.run.question,
+            screenshot: {
+              alt: search.run.screenshotAlt,
+              wide: '/static/images/fractional-first-profile.webp',
+              phone: '/static/images/fractional-first-profile-phone.webp',
+            },
           }}
         />
         <QuoteWall
