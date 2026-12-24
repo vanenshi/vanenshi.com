@@ -2,12 +2,12 @@ import type { CareerContent } from './types';
 
 export const en: CareerContent = {
   meta: {
-    title: 'Senior AI engineer: experience and resume',
+    title: 'Technical co-founder and CTO: experience and resume',
     description:
-      'Amir Shekari is a senior AI engineer in Istanbul who works remotely. 7 years of backends, mobile products and now AI agents for small teams.',
+      'Amir Shekari is a technical co-founder and CTO in Istanbul. In 7 years he took 8 products from zero to production, and now he rebuilds companies around AI.',
   },
-  title: 'Seven years of making software people can rely on',
-  intro: 'I started with smart-home devices, then built products for more than 100,000 people. Now I build AI agents for small teams and startups. I live in Istanbul and work remotely.',
+  title: 'Eight products from zero in seven years',
+  intro: 'I started with smart-home devices, then built products for more than 100,000 people. Now I rebuild companies around AI. I live in Istanbul and work remotely.',
   portraitAlt: 'Amir Shekari with arms crossed',
   resume: 'Download my resume',
   linkedin: 'See my LinkedIn profile',

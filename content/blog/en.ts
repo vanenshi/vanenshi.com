@@ -18,7 +18,7 @@ export const en: BlogContent = {
     contents: 'On this page',
     minutesRead: 'min read',
     readNext: 'Read next',
-    author: 'I build AI agents that teams can rely on. Now at Fractional First.',
+    author: 'I rebuild companies around AI. Now at Fractional First.',
     authorLink: 'See my career',
     prose: { footnotes: 'Footnotes', back: 'Back to the text', sectionLink: 'Link to this section' },
   },
