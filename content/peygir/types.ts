@@ -19,7 +19,7 @@ export type PeygirContent = {
   jobs: { title: string; items: Job[] };
   learning: { title: string; text: string; items: Knowledge[] };
   decisions: { title: string; steps: [Decision, Decision, Decision] };
-  firstVersion: { title: string; text: string; stats: Stat[] };
+  result: { title: string; text: string; stats: Stat[] };
   /** Title of the story that follows this one. */
   next: string;
 };

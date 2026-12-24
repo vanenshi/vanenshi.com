@@ -63,9 +63,9 @@ export default async function PeygirPage() {
         </Band>
         <Band tone="indigo">
           <StoryResult
-            title={content.firstVersion.title}
-            text={content.firstVersion.text}
-            stats={content.firstVersion.stats}
+            title={content.result.title}
+            text={content.result.text}
+            stats={content.result.stats}
           />
         </Band>
         <NextStory tone="navy" href="/work/mozayedegar" title={content.next} />
