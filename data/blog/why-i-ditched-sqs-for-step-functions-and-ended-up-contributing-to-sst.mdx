@@ -1,8 +1,8 @@
 ---
 title: Why I Ditched SQS for Step Functions (and Ended Up Contributing to SST)
-description: Why SQS broke when my app processed 100,000+ Gmail emails under API rate limits, how a scatter-gather Step Function fixed it, and the SST component I built.
+description: Why SQS broke when my app processed 100,000+ Gmail emails under API rate limits, how a scatter-gather Step Function fixed it, and the SST component I extended.
 publishedAt: 2026-05-11
-updatedAt: 2026-12-22
+updatedAt: 2026-12-24
 image: /static/images/sst-step-functions-component.webp
 imageAlt: Diagram comparing an overloaded Amazon SQS queue with an AWS Step Functions state machine that maps work to parallel tasks.
 tags: ['sst', 'step-functions', 'aws']
@@ -11,7 +11,7 @@ featured: false
 
 Every developer knows the "happy path"—that glorious moment when your code works perfectly on a small sample size. But when the "happy path" meets the reality of 100,000+ emails and strict API rate limits, things tend to break.
 
-This is the story of how a bottleneck in my AI startup, Glim, led me to build a Step Functions component for SST (Serverless Stack) and open a pull request with it.
+This is the story of how a bottleneck in my AI startup, Glim, led me to extend a Step Functions component for SST (Serverless Stack) and open a pull request with it.
 
 ## The Problem: The Gmail "Wall"
 
@@ -55,13 +55,13 @@ I decided to move to a **Scatter-Gather** pattern using AWS Step Functions. This
 
 At the time, Glim was built entirely on **SST (Serverless Stack)**. I loved the developer experience of SST, but there was a major missing piece: **it didn't have a built-in component for Step Functions.**
 
-I had two choices: manually write raw Pulumi code (which would feel out of place in my clean SST codebase) or build a native SST component myself.
+I had two choices: write raw Pulumi code, which would feel out of place in my clean SST codebase, or find a component that felt native to SST.
 
-I chose the latter. I designed the component using a **linked-node architecture**. I visualized the state machine as a circular tree where each node connects the steps of the SF. I wrote the logic to compile this tree into the exact JSON format required for Pulumi (the backend of SST) and pushed it to AWS.
+I didn't start from zero. [sst-sfn](https://github.com/jakubknejzlik/sst-sfn) by jakubknejzlik already modeled a state machine as linked nodes and compiled them into the JSON that Step Functions needs. But it had no `Wait` state, and my backoff depended on one. So I added `Wait`, `Succeed` and `Fail`, extended `Choice`, and made it possible to set the start node by hand.
 
 ## Giving Back to the Community
 
-Once I had a working version, I didn't want to keep it in a silo. I forked the SST repository, integrated my new `StepFunctions` component, and used it to successfully fix the Glim inbox sync. It handled 100,000+ emails without breaking a sweat.
+Once I had a working version, I didn't want to keep it in a silo. I forked the SST repository, integrated my extended version, and used it to successfully fix the Glim inbox sync. It handled 100,000+ emails without breaking a sweat.
 
 Seeing it work in production, I opened a [Pull Request](https://github.com/anomalyco/sst/pull/5691).
 
