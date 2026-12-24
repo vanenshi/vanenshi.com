@@ -23,7 +23,7 @@ export const en: HomeContent = {
       checks: ['Facts checked', 'Identity hidden', 'Not sent yet'],
     },
     approval: {
-      product: 'Peygir',
+      product: 'Peygir AI',
       status: 'Needs approval',
       title: 'Make online payments the top priority',
       text: 'Payments ship 9 days earlier. The price checker ships 5 days later.',
@@ -68,15 +68,15 @@ export const en: HomeContent = {
   assistant: {
     title: 'An AI project manager that decides and does the work',
     intro:
-      'Peygir watches the code and the chat, and makes a new plan when something changes. I built the first version for my own team, and it is still in development.',
+      'Peygir AI watches the code and the chat, and makes a new plan when something changes. I built the first version for my own team, and it is still in development.',
     points: [
       { title: 'It runs the week.', text: 'It estimates, plans, unblocks people and keeps goals on track.' },
       { title: 'It learns the company.', text: 'It knows who is strong in what, and how the team works.' },
       { title: 'It knows when to ask.', text: 'It makes small decisions alone. For big ones, it waits for a yes.' },
     ],
-    link: 'See one day with Peygir',
-    screenshotAlt: 'Peygir answers a planning question, shows what would move, and drafts a change for approval',
-    phoneAlt: 'Peygir drafts a change and waits for approval',
+    link: 'See one day with Peygir AI',
+    screenshotAlt: 'Peygir AI answers a planning question, shows what would move, and drafts a change for approval',
+    phoneAlt: 'Peygir AI drafts a change and waits for approval',
   },
   marketplace: {
     title: 'I turned an auction startup into an AI-\u2060native company',
@@ -185,7 +185,7 @@ export const en: HomeContent = {
     },
     {
       title: '“Nobody trusts it to act”',
-      text: 'Peygir makes small decisions alone. For big ones, it shows the effect first and waits for a yes.',
+      text: 'Peygir AI makes small decisions alone. For big ones, it shows the effect first and waits for a yes.',
       subject: 'Nobody trusts it to act',
     },
   ],

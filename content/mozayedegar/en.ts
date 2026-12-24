@@ -163,7 +163,7 @@ export const en: MozayedegarContent = {
       product: {
         title: 'The PM agent became its own product',
         text: 'It planned 4 products and the work of up to 8 engineers.',
-        link: 'Read the Peygir story',
+        link: 'Read the Peygir AI story',
       },
     },
   },

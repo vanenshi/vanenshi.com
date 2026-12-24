@@ -4,23 +4,23 @@ export const en: PeygirContent = {
   meta: {
     title: 'An AI project manager that decides and does the work',
     description:
-      'Peygir is an AI project manager for software teams: it makes the plan, works in GitLab and asks before big decisions. In development by Amir Shekari.',
+      'Peygir AI is a project manager for software teams: it makes the plan, works in GitLab and asks before big decisions. An internal product, in development.',
   },
   title: 'An AI project manager that decides and does the work',
-  productName: 'Peygir',
+  productName: 'Peygir AI',
   facts: [
     { label: 'What it is', value: 'An AI agent for software teams' },
     { label: 'My role', value: 'I design and build it' },
     { label: 'Works with', value: 'GitLab and team chat' },
-    { label: 'Status', value: 'In development' },
+    { label: 'Status', value: 'Internal product, in development' },
   ],
-  shotAlt: 'Peygir explains how a change to the plan moves the dates of 2 goals',
+  shotAlt: 'Peygir AI explains how a change to the plan moves the dates of 2 goals',
   problem: {
     title: 'A plan is old the moment you write it',
-    text: 'Someone gets sick. A review waits. A leader changes the priority. Peygir watches the code and the chat, makes a new plan, and does the work. The team stays agile, and nobody has to chase anybody.',
+    text: 'Someone gets sick. A review waits. A leader changes the priority. Peygir AI watches the code and the chat, makes a new plan, and does the work. The team stays agile, and nobody has to chase anybody.',
   },
   day: {
-    title: 'One day with Peygir',
+    title: 'One day with Peygir AI',
     entries: [
       {
         time: '09:30',
@@ -149,7 +149,7 @@ export const en: PeygirContent = {
       {
         size: 'Small',
         examples: 'Ask, remind, report and unblock people.',
-        decider: 'Peygir does it alone',
+        decider: 'Peygir AI does it alone',
       },
       {
         size: 'Medium',
@@ -165,7 +165,7 @@ export const en: PeygirContent = {
   },
   firstVersion: {
     title: 'The first version ran our real sprints',
-    text: 'I called it PM Copilot and used it at Mozayedegar. Now I’m building Peygir from those lessons.',
+    text: 'I called it PM Copilot and used it at Mozayedegar. Now I’m building Peygir AI from those lessons.',
     stats: [
       { value: '4', label: 'products planned with it' },
       { value: '8', label: 'engineers worked from its plans' },
