@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { getHome, type PersonId } from '@/content/home';
 import { getSite } from '@/content/site';
+import { Band } from '@/ds/patterns/band';
 import { BleedStory } from '@/ds/patterns/bleed-story';
 import { ContactBand } from '@/ds/patterns/contact-band';
 import { DeviceStory } from '@/ds/patterns/device-story';
 import { HomeHero } from '@/ds/patterns/home-hero';
 import { LatestPosts } from '@/ds/patterns/latest-posts';
+import { LessonColumns } from '@/ds/patterns/lesson-columns';
 import { PageHero } from '@/ds/patterns/page-hero';
 import { QuoteWall } from '@/ds/patterns/quote-wall';
 import { SiteFooter } from '@/ds/patterns/site-footer';
@@ -128,6 +130,15 @@ export default async function HomePage() {
             avatar: avatars[person.id],
           }))}
         />
+        <Band tone="ink" heading={{ id: 'tools', text: content.tools.title }} gap="lg">
+          <LessonColumns
+            lessons={content.tools.items.map((tool) => ({
+              title: tool.title,
+              text: tool.text,
+              link: { href: `${siteConfig.profiles.github}/${tool.id}`, label: tool.link },
+            }))}
+          />
+        </Band>
         {/* A language without posts has no list of them. */}
         {posts.length > 0 && (
           <LatestPosts
