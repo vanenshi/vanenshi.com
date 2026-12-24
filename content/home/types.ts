@@ -63,6 +63,8 @@ export type HomeContent = {
     region: string;
     people: { id: PersonId; name: string; role: string; quote: string }[];
   };
+  /** Amir's public repositories. `id` is the name on GitHub. */
+  tools: { title: string; items: { id: string; title: string; text: string; link: string }[] };
   posts: { title: string; all: string };
   problems: { title: string; text: string; subject: string }[];
 };

@@ -148,6 +148,29 @@ export const en: HomeContent = {
       },
     ],
   },
+  tools: {
+    title: 'Tools I made for my work, free to use',
+    items: [
+      {
+        id: 'llm-friendly-framework',
+        title: 'LLM-friendly framework',
+        text: 'Rules, templates and checks for codebases that AI agents write. When a rule is broken twice, it becomes a check that fails the build.',
+        link: 'See the framework',
+      },
+      {
+        id: 'skills',
+        title: 'Skills for coding agents',
+        text: 'The agent plans a change before it writes code. Then a fresh agent reviews the plan.',
+        link: 'See the skills',
+      },
+      {
+        id: 'expo-plugins',
+        title: 'Expo plugins',
+        text: 'For mobile apps: each version of an app gets its own name on the home screen, on iOS and Android.',
+        link: 'See the plugins',
+      },
+    ],
+  },
   posts: { title: 'What I learn, I write down', all: 'See all posts' },
   problems: [
     {
