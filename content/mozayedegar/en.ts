@@ -39,7 +39,7 @@ export const en: MozayedegarContent = {
   },
   pipeline: {
     title: 'Every day, newspapers become listings',
-    text: 'I built this pipeline with a custom model that reads printed pages. Follow one notice from paper to search.',
+    text: 'I built this pipeline with a custom model that finds the notices on a printed page. Follow one notice from paper to search.',
     paper: {
       label: 'A newspaper page. One auction notice is marked.',
       name: 'The Morning Paper',
@@ -51,7 +51,7 @@ export const en: MozayedegarContent = {
     steps: [
       {
         title: 'Read the page',
-        text: 'The model finds each notice and turns the picture into text.',
+        text: 'The model finds each notice and crops it. Then OCR turns the picture into text.',
         output: '10 vehicles incl. Audi Q5 etron mod.2023 wht',
         kind: 'raw',
       },
