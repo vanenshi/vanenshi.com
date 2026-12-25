@@ -2,8 +2,8 @@
 title: 'Newspaper OCR: Why We Trained a Model to Crop the Listings First'
 description: 'Running OCR on a whole newspaper page gave us low quality and a high LLM cost. So we labeled 10,000 newspapers and trained a model to crop each listing first.'
 publishedAt: 2026-12-31
-image: /static/images/mozayedegar-auctions-desktop-en.jpg
-imageAlt: Car and pickup auctions on Mozayedegar, with filters and closing dates.
+image: /static/images/newspaper-ocr-cover.png
+imageAlt: An auction notice cropped out of a printed newspaper page, shown larger beside it.
 tags: ['ai', 'ocr', 'data-pipeline']
 featured: false
 draft: true
@@ -33,10 +33,26 @@ Say a page has this notice: "10 vehicles incl. Audi Q5 etron mod.2023 wht, Skoda
 1. Our model finds the notice on the page and crops it.
 2. The OCR turns that crop into text.
 3. An LLM corrects the errors and writes a clear title: "10 cars including a white 2023 Audi Q5 e-tron".
-4. It adds the category, the seller and the dates, and checks the city against real places.
-5. The result gets a confidence score.
-6. We look for duplicates, because the same auction is often printed more than once.
-7. A clear notice goes live. A doubtful one waits for a person, with the reason.
+4. It adds the category and the seller, and checks the city against real places.
+5. A decision model sorts out the dates, the prices and the phone numbers.
+6. The result gets a confidence score.
+7. We look for duplicates, because the same auction is often printed more than once.
+8. A clear notice goes live. A doubtful one waits for a person, with the reason.
+
+## Some questions don't need an LLM
+
+One notice is full of dates and numbers. There is a last day to visit the cars, and a different deadline for the offers. One amount is the base price, another one is the deposit, and some of the numbers are just phone numbers.
+
+At first we asked the LLM to find all of these and write them out. Now plain code collects every date and number in the text, and a decision model answers small questions about them:
+
+- Which of these dates is the last day to visit?
+- Is this amount the base price or the deposit?
+- Is it in rials or tomans? A mistake here makes the price ten times wrong.
+- Can you call this number about the auction, or is it something else?
+
+The decision model doesn't write anything. It picks one answer from the list, or says that none of them fits, so it can't invent a date that was never in the newspaper. The code then checks the answer against the text again.
+
+We kept the LLM for the work that needs real reading, like the title, the seller and the address. This cut our LLM cost by 90%.
 
 ## From a daily check to 5 listings a week
 
@@ -54,7 +70,7 @@ So we made an alerting system that escalates to a manager automatically. It chec
 
 We paid for this with people's time first. Our own team labeled the newspapers, and an admin read listings every day for months. Then came the GPU, and several trained models that we threw away.
 
-The LLM was the part we could make cheaper. We cut its cost by 90% by using decision models.
+The LLM was the part we could make cheaper, with the decision models.
 
 ## Where I'd start
 
