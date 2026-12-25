@@ -1,0 +1,63 @@
+---
+title: 'Newspaper OCR with Multiple Columns: Why We Trained Our Own Model'
+description: 'General OCR could not read newspaper columns, so we labeled 10,000 newspapers and trained our own model. How a printed notice becomes a searchable listing.'
+publishedAt: 2026-12-31
+image: /static/images/mozayedegar-auctions-desktop-en.jpg
+imageAlt: Car and pickup auctions on Mozayedegar, with filters and closing dates.
+tags: ['ai', 'ocr', 'data-pipeline']
+featured: false
+draft: true
+---
+Companies still print their auction notices in newspapers, and nobody could search them. There are traditional companies that collect this type of data and sell it. Our idea at Mozayedegar was to turn that business into an AI-first company, so we built it with AI from the first version.
+
+Today the system handles more than 2,000 listings a day, from newspapers and websites together, and only 5 to 10 of them per week need a person. It took us 5 months to get to that point.
+
+## General OCR didn't work on newspapers
+
+Our first attempt was to use external models that detect the text, general OCR. It didn't work. Newspapers have two columns, and sometimes even more.
+
+## We labeled more than 10,000 newspapers
+
+So we took a lot of newspapers and labeled them with our company members, more than 10,000 of them. Then we started to train our own model.
+
+The first few versions failed. We had to rent a better GPU, and finally we reached a very high result on the local model. There was a lot of back and forth with our AI scientist advisor.
+
+## What happens to one notice
+
+Say a page has this notice in one of its columns: "10 vehicles incl. Audi Q5 etron mod.2023 wht, Skoda Superb blk 2024, as seen, Tehran."
+
+1. Our model finds the notice on the page and turns the picture into text.
+2. An LLM corrects the errors and writes a clear title: "10 cars including a white 2023 Audi Q5 e-tron".
+3. It adds the category, the seller and the dates, and checks the city against real places.
+4. The result gets a confidence score.
+5. We look for duplicates, because the same auction is often printed more than once.
+6. A clear notice goes live. A doubtful one waits for a person, with the reason.
+
+## From a daily check to 5 listings a week
+
+In the first version of the platform, an admin checked random listings every day. It took 5 months to reach a place where it could work without a constant human check.
+
+Now the system has an automatic judge that flags a listing for human review. Only 5 to 10 listings per week need that.
+
+## The evening we lost half of our listings
+
+One evening we noticed that our listings for that day were 50% lower. We checked the logs and saw that our largest publisher had changed their website. It was the traditional upstream break, and a better model would not have helped.
+
+So we made an alerting system that escalates to a manager automatically. It checks many things: errors, the number of published listings, anomalies and more.
+
+## What it cost
+
+We paid for this with people's time first. Our own team labeled the newspapers, and an admin read listings every day for months. Then came the GPU, and several trained models that we threw away.
+
+The LLM was the part we could make cheaper. We cut its cost by 90% by using decision models.
+
+## Where I'd start
+
+We changed this so many times that if I wanted to recreate it, it would be the same as today's.
+
+If you're at the beginning, give a general model your hardest page first. If it can't read that one, start labeling. Keep a person on random checks until you can see what the system gets wrong, and count what you publish every day from the first week. That number would have told us about the broken website hours earlier.
+
+## Related posts
+
+- [Nested AGENTS.md and modular monolith](/blog/nested-agents-md-modular-monolith): how we organized the code of the same product for coding agents.
+- [Why I ditched SQS for Step Functions](/blog/why-i-ditched-sqs-for-step-functions-and-ended-up-contributing-to-sst): another pipeline that worked on small data and broke on real numbers.
