@@ -37,7 +37,7 @@ export const en: HomeContent = {
   search: {
     title: 'I’m rebuilding a search firm around AI agents',
     intro:
-      'Fractional First finds senior leaders for companies. Agents use every call, profile and note to find the best person for each role. People make the decision.',
+      'Fractional First finds senior leaders for companies. Agents use every call, profile and note to find the best person for each role.',
     pillars: [
       {
         title: 'Knowledge base',
@@ -72,7 +72,10 @@ export const en: HomeContent = {
     points: [
       { title: 'It runs the week.', text: 'It estimates, plans, unblocks people and keeps goals on track.' },
       { title: 'It learns the company.', text: 'It knows who is strong in what, and how the team works.' },
-      { title: 'It knows when to ask.', text: 'It makes small decisions alone. For big ones, it waits for a yes.' },
+      {
+        title: 'It works autonomously.',
+        text: 'It pauses only when the scope of a change is too high, until someone with the authority confirms it.',
+      },
     ],
     link: 'See one day with Peygir AI',
     screenshotAlt: 'Peygir AI answers a planning question, shows what would move, and drafts a change for approval',
@@ -185,7 +188,7 @@ export const en: HomeContent = {
     },
     {
       title: '“Nobody trusts it to act”',
-      text: 'Peygir AI makes small decisions alone. For big ones, it shows the effect first and waits for a yes.',
+      text: 'Peygir AI works autonomously. When the scope of a change is too high, it shows the effect first and pauses for approval.',
       subject: 'Nobody trusts it to act',
     },
   ],
