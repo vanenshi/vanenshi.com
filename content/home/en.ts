@@ -83,7 +83,7 @@ export const en: HomeContent = {
   },
   marketplace: {
     title: 'I turned an auction startup into an AI-\u2060native company',
-    text: 'I co-\u2060founded Mozayedegar as its CTO. Our AI turns newspaper notices into 4 times more listings than people typed by hand. With websites included, that’s more than 2,000 clean listings a day. Agents also plan, write and check our code.',
+    text: 'I co-\u2060founded Mozayedegar as its CTO. Our AI turns notices from newspapers and websites into more than 2,000 clean listings a day, faster and at a lower labor cost than our competitors. Agents also plan, write and check our code.',
     link: 'Read the Mozayedegar story',
     desktop: {
       src: '/static/images/mozayedegar-auctions-desktop-en.jpg',

@@ -4,7 +4,7 @@ export const en: MozayedegarContent = {
   meta: {
     title: 'Case study: an LLM data pipeline and AI agents',
     description:
-      'How I rebuilt my auction startup around AI: LLMs turn printed auction notices into searchable listings, 4x more than by hand, and agents plan and check code.',
+      'How I rebuilt my auction startup around AI: LLMs turn printed auction notices into searchable listings, and agents plan, write and check the code.',
   },
   title: 'I turned an auction startup into an AI-\u2060native company',
   productName: 'Mozayedegar',
@@ -87,8 +87,8 @@ export const en: MozayedegarContent = {
       },
     ],
     figure: {
-      value: '4x',
-      text: 'more listings than people typed by hand, at a much lower labor cost. With websites included, the system handles more than 2,000 a day. People only check the difficult ones.',
+      value: '2,000+',
+      text: 'listings a day, from newspapers and websites. We publish faster than our competitors, at a lower labor cost. People only check the difficult ones.',
     },
   },
   search: {
