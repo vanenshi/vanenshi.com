@@ -126,7 +126,7 @@ export const en: CareerContent = {
   education: [
     {
       title: 'University of Tabriz',
-      text: 'B.Sc. in Computer Science and Engineering, 2017 to 2022',
+      text: 'B.Sc. in Computer Engineering, 2017 to 2022',
     },
     {
       title: 'Top 10 of more than 300 teams',

@@ -37,7 +37,7 @@ export const en: HomeContent = {
   search: {
     title: 'I’m rebuilding a search firm around AI agents',
     intro:
-      'Fractional First finds senior leaders for companies. Agents use every call, profile and note to find the best person for each role. People make the decision.',
+      'Fractional First finds senior leaders for companies. Agents use every call, profile and note to find the best person for each role.',
     pillars: [
       {
         title: 'Knowledge base',
@@ -72,7 +72,10 @@ export const en: HomeContent = {
     points: [
       { title: 'It runs the week.', text: 'It estimates, plans, unblocks people and keeps goals on track.' },
       { title: 'It learns the company.', text: 'It knows who is strong in what, and how the team works.' },
-      { title: 'It knows when to ask.', text: 'It makes small decisions alone. For big ones, it waits for a yes.' },
+      {
+        title: 'It works autonomously.',
+        text: 'It pauses only when the scope of a change is too high, until someone with the authority confirms it.',
+      },
     ],
     link: 'See one day with Peygir AI',
     screenshotAlt: 'Peygir AI answers a planning question, shows what would move, and drafts a change for approval',
@@ -80,7 +83,7 @@ export const en: HomeContent = {
   },
   marketplace: {
     title: 'I turned an auction startup into an AI-\u2060native company',
-    text: 'I co-\u2060founded Mozayedegar as its CTO. Our AI turns newspaper notices into 4 times more listings than people typed by hand. With websites included, that’s more than 2,000 clean listings a day. Agents also plan, write and check our code.',
+    text: 'I co-\u2060founded Mozayedegar as its CTO. Our AI turns notices from newspapers and websites into more than 2,000 clean listings a day, faster and at a lower labor cost than our competitors. Agents also plan, write and check our code.',
     link: 'Read the Mozayedegar story',
     desktop: {
       src: '/static/images/mozayedegar-auctions-desktop-en.jpg',
@@ -185,7 +188,7 @@ export const en: HomeContent = {
     },
     {
       title: '“Nobody trusts it to act”',
-      text: 'Peygir AI makes small decisions alone. For big ones, it shows the effect first and waits for a yes.',
+      text: 'Peygir AI works autonomously. When the scope of a change is too high, it shows the effect first and pauses for approval.',
       subject: 'Nobody trusts it to act',
     },
   ],

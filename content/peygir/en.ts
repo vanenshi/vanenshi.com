@@ -4,7 +4,7 @@ export const en: PeygirContent = {
   meta: {
     title: 'An AI project manager that decides and does the work',
     description:
-      'Peygir AI replaced the project manager at Mozayedegar: it makes the plan, works in GitLab, unblocks people and asks a person before big decisions.',
+      'Peygir AI replaced the project manager at Mozayedegar. It plans sprints, works in GitLab and unblocks people on its own, and pauses only for high-scope changes.',
   },
   title: 'An AI project manager that decides and does the work',
   productName: 'Peygir AI',
