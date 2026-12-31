@@ -16,6 +16,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `pnpm lint`, `pnpm typecheck`, `pnpm test` (vitest: content parity, contrast, lint rules, MDX guard, redirects).
 - `pnpm test:e2e` — Playwright (installed Chrome) against `next start` on port 4500. Run `pnpm build` first. Every sitemap URL is checked for SEO tags, share image, width, console errors and links.
 - New post: `pnpm create:blog` (plop template). It starts as `draft: true`.
+- The resume PDF on the site is `public/static/docs/amir_shekari_resume.pdf`. Edit and build it only from `resume-site.tex` in the sibling `resume-latex` project. Then copy the PDF here. Never make it another way.
 
 ## Layout
 
